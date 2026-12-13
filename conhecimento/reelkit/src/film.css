@@ -1,0 +1,88 @@
+/* V8 pública — camada de direção. Tokens da marca (landing/app): creme, superfície,
+   floresta, amarelo; Fredoka nos títulos, DM Sans na interface (arquivos OFL locais). */
+@font-face { font-family: Fredoka; font-weight: 500; src: url('/assets/fonts/fredoka-500.ttf') format('truetype'); }
+@font-face { font-family: Fredoka; font-weight: 600; src: url('/assets/fonts/fredoka-600.ttf') format('truetype'); }
+@font-face { font-family: Fredoka; font-weight: 700; src: url('/assets/fonts/fredoka-700.ttf') format('truetype'); }
+@font-face { font-family: 'DM Sans'; font-weight: 400; src: url('/assets/fonts/dm-sans-400.ttf') format('truetype'); }
+@font-face { font-family: 'DM Sans'; font-weight: 500; src: url('/assets/fonts/dm-sans-500.ttf') format('truetype'); }
+@font-face { font-family: 'DM Sans'; font-weight: 600; src: url('/assets/fonts/dm-sans-600.ttf') format('truetype'); }
+@font-face { font-family: 'DM Sans'; font-weight: 700; src: url('/assets/fonts/dm-sans-700.ttf') format('truetype'); }
+
+:root {
+  --cream: #FBF6EA; --paper: #FFFDF7; --paper-2: #F6F1E3; --forest: #1C3A2B; --forest-2: #14241C; --butter: #F8C637; --butter-deep: #DFA518;
+  --ink: #14241C; --mute: #5B6A5D; --moss: #5F8A5B;
+  --display: 'Fredoka', 'DM Sans', sans-serif; --ui: 'DM Sans', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+body { width: var(--W); height: var(--H); }
+#film { position: relative; width: var(--W); height: var(--H); overflow: hidden; background: var(--cream); font-family: var(--ui); color: var(--ink); -webkit-font-smoothing: antialiased; }
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#overlay { position: absolute; inset: 0; pointer-events: none; }
+.layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.hide { display: none !important; }
+
+/* janela do navegador em volta do palco (16:9): o produto roda no navegador */
+.window { position: absolute; border-radius: 22px; background: transparent; box-shadow: 0 40px 90px -40px rgba(20, 36, 28, .55), 0 2px 0 rgba(20, 36, 28, .06); overflow: hidden; }
+.window__bar { position: absolute; left: 0; right: 0; top: 0; height: 44px; border-radius: 22px 22px 0 0; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: var(--paper-2); }
+.window__bar i { width: 11px; height: 11px; border-radius: 50%; background: #E3DAC4; }
+.window__url { margin-left: 18px; flex: 0 1 420px; height: 26px; border-radius: 13px; background: var(--paper); display: flex; align-items: center; gap: 8px; padding: 0 12px; font: 600 13px/1 var(--ui); color: var(--mute); }
+.window__url b { color: var(--ink); font-weight: 600; }
+/* opacity .999: o compositor (Chromium sem GPU) trata o palco opaco como se cobrisse o retângulo
+   inteiro e deixa de pintar o que está atrás dele, mesmo onde o canto arredondado o recorta: os
+   cantos saíam TRANSPARENTES (pretos no MP4) — abertura do master 9:16, cartão sobre o mapa,
+   bordas da janela nos closes. Camada não opaca não oculta nada; a diferença de cor é < 1 nível. */
+.window iframe, .screen iframe { position: absolute; border: 0; display: block; background: var(--forest); opacity: .999; }
+/* o formato vem do clip-path do próprio iframe (stage-layer.js): contêiner sem fundo, para um canto
+   que o compositor deixe de recortar nunca mostrar cor de fundo */
+.screen { position: absolute; overflow: hidden; background: transparent; }
+
+/* marca */
+.brand { position: absolute; display: flex; align-items: center; gap: 14px; }
+.brand img { width: 72px; height: 72px; border-radius: 20px; box-shadow: 0 10px 24px -14px rgba(120, 80, 0, .7); }
+.brand span { font: 600 64px/1 var(--display); color: var(--forest); letter-spacing: -.01em; }
+.category { position: absolute; font: 600 44px/1.08 var(--display); color: var(--forest); letter-spacing: -.015em; }
+.category em { font-style: normal; color: #8A6400; }
+
+/* textos de direção */
+.title { position: absolute; font: 600 66px/1.02 var(--display); color: var(--paper); letter-spacing: -.02em; text-shadow: 0 4px 30px rgba(10, 24, 16, .35); white-space: nowrap; }
+.title .w { display: inline-block; will-change: transform; }
+.title.dark { color: var(--forest); text-shadow: none; }
+.sub { position: absolute; left: 50%; transform: translateX(-50%); padding: 10px 22px 12px; border-radius: 18px; background: rgba(20, 36, 28, .86); color: var(--paper); font: 600 38px/1.2 var(--display); white-space: nowrap; letter-spacing: -.005em; }
+.sub small { display: block; font: 600 17px/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: #F8D66E; margin-bottom: 6px; }
+/* rótulo de honestidade: precisa ser LIDO no celular (10 px CSS a 360 px de largura, 10,8 a 390 no
+   9:16; ~11 px no 16:9 exibido a 800 px na landing). Antes tinha 8 px no celular: enfeite, não aviso.
+   No 9:16 não passa disso: maior, encosta na orelha do Sora nos closes da resposta. */
+.label-demo { position: absolute; padding: 10px 16px; border-radius: 12px; background: rgba(20, 36, 28, .62); color: rgba(255, 253, 247, .92); font: 600 26px/1 var(--ui); letter-spacing: .03em; white-space: nowrap; }
+html[data-format="9x16"] .label-demo { font-size: 30px; padding: 10px 15px; letter-spacing: .02em; }
+
+/* mapa e portas */
+.map-label { position: absolute; padding: 10px 18px 11px; border-radius: 999px; background: var(--paper); box-shadow: 0 12px 30px -16px rgba(16, 32, 24, .6); font: 600 30px/1 var(--display); color: var(--forest); white-space: nowrap; transform: translate(-50%, 0); }
+.door { position: absolute; border-radius: 999px 999px 26px 26px; overflow: hidden; background: transparent; box-shadow: 0 0 0 12px var(--paper), 0 40px 80px -30px rgba(16, 32, 24, .7); }
+/* sombra curta + longa: no 9:16 "Na viagem." cai sobre o terminal cinza-claro do aeroporto */
+.door-label { position: absolute; font: 600 58px/1 var(--display); color: var(--paper); text-shadow: 0 2px 6px rgba(10, 24, 16, .55), 0 4px 24px rgba(10, 24, 16, .45); white-space: nowrap; transform: translateX(-50%); }
+
+/* Tato do filme (o mesmo tatoFigure do app) */
+.tato-actor { position: absolute; transform-origin: 50% 100%; }
+.tato-actor svg { width: 100%; height: 100%; overflow: visible; display: block; }
+
+/* convite final */
+.end { position: absolute; inset: 0; }
+.end__sig { position: absolute; font: 600 76px/1.03 var(--display); color: var(--forest); letter-spacing: -.02em; }
+.end__sig em { font-style: normal; color: #8A6400; }
+.end__cta { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 0 40px; height: 96px; border-radius: 30px; background: var(--butter); box-shadow: 0 8px 0 var(--butter-deep), 0 24px 40px -18px rgba(120, 80, 0, .55); font: 700 40px/1 var(--ui); color: var(--forest); white-space: nowrap; }
+.end__cta svg { width: 34px; height: 34px; }
+.end__fine { position: absolute; font: 600 28px/1.25 var(--ui); color: var(--mute); white-space: nowrap; }
+.end__fine b { color: var(--forest); font-weight: 700; }
+/* aviso de voz gerada por IA no mesmo corpo das letras miúdas: legível, não escondido */
+.end__fine .ai { font-weight: 500; letter-spacing: .01em; }
+html[data-format="9x16"] .end__sig { font-size: 84px; text-align: center; }
+html[data-format="9x16"] .end__fine { font-size: 34px; text-align: center; }
+
+/* pensamento (social / gancho B): nuvem, não tela do app */
+.thought { position: absolute; padding: 28px 40px 32px; border-radius: 48px; background: var(--paper); box-shadow: 0 30px 60px -30px rgba(16, 32, 24, .55); font: 600 52px/1.15 var(--display); color: var(--forest); }
+.thought::after, .thought::before { content: ''; position: absolute; border-radius: 50%; background: var(--paper); box-shadow: 0 10px 20px -12px rgba(16, 32, 24, .5); }
+.thought::after { width: 38px; height: 38px; left: 64px; bottom: -48px; }
+.thought::before { width: 20px; height: 20px; left: 40px; bottom: -82px; }
+.kicker { position: absolute; font: 700 30px/1 var(--ui); letter-spacing: .16em; text-transform: uppercase; color: var(--forest); }
+.kicker.light { color: var(--paper); text-shadow: 0 2px 16px rgba(10, 24, 16, .4); }

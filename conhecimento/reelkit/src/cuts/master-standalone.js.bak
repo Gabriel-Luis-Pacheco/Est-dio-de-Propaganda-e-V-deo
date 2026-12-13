@@ -1,0 +1,426 @@
+// MASTER (16:9 e 9:16): pergunta → nó → Tato percebe → palco/marca → ajuda real →
+// resposta → reação → conclusão real → a voz abre o mundo → duas portas → o nó → convite.
+// Os tempos saem das vozes medidas (generated/voices.js); à mão só ficam pausas de
+// direção (respiro entre falas, tempo de leitura). A composição de cada formato fica
+// em composition() — o 9:16 é desenhado para a zona segura de anúncios
+// (x 120–960, y 270–1248 em 1080×1920), não é o 16:9 recortado.
+import { E, clamp, lerp, inv, track, pulse, el, css, fade, camTrack, applyCamera, toScreen, Title, Subtitle, TatoActor, mapImage, AudioList, Stage, ribbon, ribbonSvg, pathFrom, tatoSpeech } from './kit.js';
+import { bakeTato } from '../core/tato-motor.js';
+import { residentMouth, envAt } from '../core/visemes.js';
+
+export const LAYOUT = {
+  '16x9': { vw: 1280, vh: 880, chrome: true, door: { vw: 390, vh: 640 }, map: 'wide' },
+  '9x16': { vw: 390, vh: 693, chrome: false, door: { vw: 390, vh: 640 }, map: 'tall' },
+};
+export const SAFE = { '16x9': [60, 40, 1860, 1040], '9x16': [120, 270, 960, 1248] };
+
+/** Cues do café (comuns ao master e aos derivados): tudo relativo às falas. */
+export function cafeCues(V, start = 0.08, opt = {}) {
+  const d = (id) => V.lines[id].off - V.lines[id].on;
+  const c = { soraAsk: start };
+  c.soraAskEnd = c.soraAsk + d('soraAsk');
+  c.uh = c.soraAskEnd + (opt.uhGap ?? 0.34);
+  c.uhEnd = c.uh + d('learnerUh');
+  c.title = c.uh + 0.12;
+  c.notice = c.uhEnd + 0.12;
+  c.pull = c.notice + 0.42;
+  c.calma = c.notice + 0.62;
+  c.calmaEnd = c.calma + d('tatoCalma');
+  c.brand = c.pull + 0.5;
+  c.push = Math.max(c.calmaEnd + 0.15, c.brand + 1.45);
+  c.tap = c.push + 0.6;
+  c.rung = c.tap + 0.14;
+  c.rung2 = opt.twoRungs ? c.rung + 2.2 : null;
+  const readEnd = (c.rung2 ?? c.rung) + (opt.read ?? 2.25);
+  c.ease4 = readEnd - 0.55;
+  c.toGo = readEnd;
+  c.toGoEnd = c.toGo + d('learnerToGo');
+  c.send = c.toGoEnd + 0.26;
+  c.said = c.send + 0.42;
+  c.react = c.said + 0.3;
+  c.reactEnd = c.react + d('soraReact');
+  c.result = c.reactEnd + 0.2;
+  return c;
+}
+
+/** Enquadramentos e posições por formato (px de tela; câmera em px CSS do app). */
+export function composition(format, R) {
+  const v16 = format === '16x9';
+  const dock = R.help.dock, npc = R.closed.npc, npcH = R.help.npc;
+  return v16 ? {
+    s1: { cx: 640, cy: 380, s: 1.5 },                          // o café inteiro, sem interface
+    s2: { cx: 360, cy: 418, s: 1.0 },                          // a janela à direita, marca à esquerda
+    s3: { cx: dock.x + dock.w / 2, cy: dock.y + dock.h / 2 - 58, s: 2.25 },
+    s4a: { cx: 640, cy: 418, s: 1.13 }, s4b: { cx: 640, cy: 418, s: 1.13 }, s4r: { cx: 640, cy: 418, s: 1.13 },
+    s7: { cx: 640, cy: 392, s: 1.5 },
+    title: { x: 104, y: 352, size: 96, lines: ['Entendi.', 'Só não saiu.'] }, scrim: 'left',
+    brand: { x: 112, y: 366 }, brandScale: 1.18, category: { x: 116, y: 492, align: 'left', size: 56, html: 'Pratique inglês<br><em>falando.</em>' },
+    sub: 960, sub7: 960, demo: { x: 34, y: 1016 },
+    slogan: { x: 104, y: 84, align: 'left', size: 66, lines: ['Uma conversa', 'de cada vez.'] },
+    knot: (help) => [R.closed.mic.cx + 186, (help ? R.help.dock.y : R.closed.dock.y) - 70],
+    mouth: [npc.cx + 52, npc.y + npc.h * 0.25], uhDX: 34, uhDY: -50, uhSize: 24, ribbon: 11, knotR: 22, knotLen: 120, waveLen: 46,
+    doors: { w: 520, h: 700, gap: 76, y: 150, label: 34, labelSize: 58 },
+    knot7: [150, R.closed.dock.y - 6], tato7: { dx: 210, h: 360 },
+    s7b: { cx: 330, cy: 520, s: 2.05 },
+  } : {
+    s1: { cx: 195, cy: 346.5, s: 2.77 },                       // a tela inteira do celular: pergunta no alto, nó ao lado do rosto
+    s2: { cx: 195, cy: 235, s: 2.0 },                          // a tela do app, marca acima dela
+    s3: { cx: 195, cy: dock.y + dock.h / 2 + 88, s: 2.25 },    // o dock no meio da zona segura
+    s4a: { cx: 195, cy: 330, s: 2.4 },                         // sua fala, o Tato e o Sora na zona segura
+    s4b: { cx: 195, cy: 330, s: 2.4 },
+    s4r: { cx: 195, cy: 206, s: 2.25 },                        // a conclusão real
+    s7: { cx: 195, cy: 346.5, s: 2.77 },
+    title: { x: 120, y: 596, size: 76, lines: ['Entendi.', 'Só não', 'saiu.'] }, scrim: 'left',
+    brand: { x: 540, y: 282, center: true }, brandScale: 1.0, category: { x: 540, y: 386, align: 'center', size: 46, html: 'Pratique inglês <em>falando.</em>' },
+    sub: 1130, sub7: 330, demo: { x: 126, y: 1200 },
+    slogan: { x: 540, y: 300, align: 'center', size: 72, lines: ['Uma conversa', 'de cada vez.'] },
+    knot: (help) => { const n = help ? npcH : npc; return [n.x + n.w * 0.97, n.y + n.h * 0.2]; },
+    mouth: [npc.cx + 22, npc.y + npc.h * 0.25], uhDX: 18, uhDY: -34, uhSize: 16, ribbon: 6, knotR: 11, knotLen: 58, waveLen: 24,
+    doors: { w: 390, h: 640, gap: 36, y: 420, label: 30, labelSize: 50 },
+    knot7: [58, R.closed.dock.y - 4], tato7: { dx: 118, h: 360 },
+    s7b: { cx: 171, cy: 393, s: 3.2 },
+    // selo "Exemplo animado": acompanha o enquadramento para nunca cobrir texto da tela
+    demoAt: (t, c) => t < c.push + 0.4 ? { x: 150, y: 452 } : t < c.ease4 + 0.4 ? { x: 150, y: 1130 } : t < c.result - 0.1 ? { x: 150, y: 640 } : t < c.world + 0.2 ? { x: 150, y: 470 } : { x: 126, y: 1200 },
+  };
+}
+
+export async function create(ctx) {
+  const { format, W, H, world, overlay, voices: V } = ctx;
+  const L = LAYOUT[format], v16 = format === '16x9';
+  const A = new AudioList();
+  // ------------------------------------------------------------ tempos
+  const c = cafeCues(V);
+  const dur = (id) => V.lines[id].off - V.lines[id].on;
+  c.world = c.result + 1.25;                   // 5. a voz abre o mundo (depois de ler a conclusão)
+  c.slogan = c.world + 0.75;
+  c.door1 = c.world + 2.85;                    // 6. portas
+  c.evelyn = c.door1 + 0.75; c.evelynEnd = c.evelyn + dur('evelynAsk');
+  c.door2 = c.evelynEnd + 0.35;
+  c.priya = c.door2 + 0.7; c.priyaEnd = c.priya + dur('priyaAsk');
+  c.s7 = c.priyaEnd + 0.55;                    // 7. de volta ao palco
+  c.knotSeen = c.s7 + 0.55;
+  c.desenrolo = c.s7 + 1.2; c.desenroloEnd = c.desenrolo + dur('tatoDesenrolo');
+  c.untie = c.desenrolo + dur('tatoDesenrolo') * 0.5;
+  c.end = c.desenroloEnd + 0.7;                // 8. convite
+  c.sig = c.end + 0.35;
+  c.cta = c.end + 1.05; c.ctaEnd = c.cta + dur('tatoCTA');
+  const duration = Math.max(c.ctaEnd + 3.0, c.end + 5.6);
+  c.duration = duration;
+  for (const [id, at] of [['soraAsk', c.soraAsk], ['learnerUh', c.uh], ['tatoCalma', c.calma], ['learnerToGo', c.toGo], ['soraReact', c.react], ['evelynAsk', c.evelyn], ['priyaAsk', c.priya], ['tatoDesenrolo', c.desenrolo], ['tatoCTA', c.cta]]) A.voice(id, at, V);
+  A.cue('ambience', 0, { until: c.world + 0.5, back: c.s7 - 0.1, backUntil: c.end + 0.4, level: -27 });
+  A.sfx('knot', c.uh + 0.1); A.sfx('tap', c.tap); A.sfx('rung', c.rung); A.sfx('tap', c.send); A.sfx('chip', c.said); A.sfx('result', c.result + 0.05);
+  A.sfx('untie', c.toGo + 0.05, { dur: c.toGoEnd - c.toGo }); A.sfx('motif', c.world + 0.05); A.sfx('door', c.door1 + 0.15); A.sfx('door', c.door2 + 0.15);
+  A.sfx('swoop', c.s7 - 0.12); A.sfx('untangle', c.untie - 0.25, { dur: 0.9 }); A.sfx('motif-end', c.end + 0.3);
+  A.cue('music', 0, { sections: [[0, 'silence'], [c.calma - 0.1, 'pad'], [c.tap - 0.2, 'space'], [c.toGo + 0.2, 'lift'], [c.world, 'world'], [c.door1, 'doors'], [c.s7, 'pizz'], [c.end, 'end'], [duration, 'out']] });
+
+  // ------------------------------------------------------------ cena (ordem = profundidade)
+  const stage = new Stage(world, { ci: 1, pi: 0, turn: 3, vw: L.vw, vh: L.vh, chrome: L.chrome, cls: 'screen', radius: v16 ? 22 : 28 });
+  const svgLayer = (parent = overlay) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('width', W); s.setAttribute('height', H); s.style.cssText = 'position:absolute;left:0;top:0;overflow:visible;pointer-events:none'; parent.append(s); return s; };
+  const scrim = el(overlay, 'div', 'layer', '', { width: `${W}px`, height: `${H}px`, background: v16 ? 'linear-gradient(90deg, rgba(14,28,20,.62), rgba(14,28,20,.28) 34%, rgba(14,28,20,0) 52%)' : 'radial-gradient(ellipse 52% 26% at 22% 37%, rgba(14,28,20,.5), rgba(14,28,20,0) 100%)' });
+  const waveBack = svgLayer();
+  const labels = [[4, 'Bata Airport'], [6, 'Workshire']].map(([i, name]) => ({ i, n: el(overlay, 'div', 'map-label', name) }));
+  const DOOR = v16 ? { w: 520, h: 700 } : { w: 390, h: 640 };
+  const doors = [[4, 1, 1, 'Na viagem.'], [6, 0, 0, 'No trabalho.']].map(([ci, pi, turn, label], k) => {
+    const n = el(overlay, 'div', 'door');
+    css(n, { width: DOOR.w, height: DOOR.h });
+    const holder = el(n, 'div', 'layer', '', { transform: `scale(${DOOR.w / L.door.vw})`, width: `${L.door.vw}px`, height: `${L.door.vh}px` });
+    const st = new Stage(holder, { ci, pi, turn, vw: L.door.vw, vh: L.door.vh, cls: 'screen' });
+    const lab = el(overlay, 'div', 'door-label', label);
+    return { n, st, lab, k };
+  });
+  const tato7 = new TatoActor(overlay, { id: 'knot' });
+  const waveFront = svgLayer();
+  const brandRow = el(overlay, 'div', 'brand', '<img src="/assets/icons/icon-512.png" alt=""><span>BataTalk</span>');
+  const category = el(overlay, 'div', 'category', '');
+  const demo = el(overlay, 'div', 'label-demo', 'Exemplo animado');
+  // convite final
+  const endBox = el(overlay, 'div', 'end');
+  const endBg = el(endBox, 'div', 'layer', '', { width: `${W}px`, height: `${H}px`, background: 'var(--cream)' });
+  const endWave = svgLayer(endBox);
+  const tatoEnd = new TatoActor(endBox, { id: 'end' });
+  const endBrand = el(endBox, 'div', 'brand', '<img src="/assets/icons/icon-512.png" alt=""><span>BataTalk</span>');
+  const endSig = el(endBox, 'div', 'end__sig', v16 ? 'Fale inglês.<br><em>O Tato tá do seu lado.</em>' : 'Fale inglês.<br><em>O Tato tá do seu lado.</em>');
+  const endCta = el(endBox, 'div', 'end__cta', 'Começar grátis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
+  const endFine = el(endBox, 'div', 'end__fine', v16 ? 'Sem cartão · no navegador<br><b>batatalk.com.br</b>' : 'Sem cartão · no navegador · <b>batatalk.com.br</b>');
+  // mapa
+  const map = await mapImage(L.map, v16 ? 4096 : 1800);
+  const ML = map.layout, BC = ML.at[1], AP = ML.at[4], WS = ML.at[6];
+  const M = v16 ? L.vw / 150 : L.vw / 118;
+  const mapX = L.vw / 2 - BC[0] * M, mapY = L.vh / 2 - BC[1] * M;
+  const mw = (p) => [mapX + p[0] * M, mapY + p[1] * M];
+  const mapImg = map.img; mapImg.className = 'layer'; Object.assign(mapImg.style, { left: `${mapX}px`, top: `${mapY}px`, width: `${ML.w * M}px`, height: `${ML.h * M}px` });
+  world.prepend(mapImg);
+
+  // ------------------------------------------------------------ medidas reais da tela
+  await stage.ready();
+  await Promise.all(doors.map((d) => d.st.ready()));
+  const R = {};
+  for (const [key, st] of [['closed', { hintsShown: 0 }], ['help', { hintsShown: 1 }]]) {
+    stage.frame({ phase: 'listening', spoken: 'For here or to go?', guideSay: 'x', ...st });
+    R[key] = { mic: stage.rect('.pv2-mic'), dock: stage.rect('.pv2-dock'), guide: stage.rect('.pv2-guide__tato'), npc: stage.rect('.pv2-stage [data-npc]'), caption: stage.rect('.pv2-caption') };
+  }
+  const C = composition(format, R);
+  category.innerHTML = C.category.html;
+  css(category, { fontSize: C.category.size });
+  brandRow.style.transformOrigin = '0 50%';
+  const title = new Title(overlay, '', { lines: C.title.lines, x: C.title.x, y: C.title.y, size: C.title.size, align: C.title.align || 'left' });
+  overlay.insertBefore(title.n, brandRow);
+  const sub = new Subtitle(overlay, { y: C.sub });
+  const slogan = new Title(overlay, '', { lines: C.slogan.lines, x: C.slogan.x, y: C.slogan.y, align: C.slogan.align, size: C.slogan.size });
+  overlay.insertBefore(slogan.n, brandRow);
+  overlay.append(endBox);
+
+  // ------------------------------------------------------------ câmera
+  const VW = L.vw, VH = L.vh;
+  const mapView = (() => {
+    const pts = [mw(BC), mw(AP), mw(WS)], xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const pad = v16 ? 0.42 : 0.5, x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const w = (x1 - x0) * (1 + pad), h = (y1 - y0) * (1 + pad);
+    return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 + (v16 ? 0 : (y1 - y0) * 0.04), s: Math.min(W / Math.max(w, 1), H / Math.max(h, 1)) };
+  })();
+  const cam = camTrack([
+    [0, C.s1], [c.notice + 0.15, C.s1],
+    [c.pull + 1.15, C.s2, 'camera'],
+    [c.push, C.s2], [c.push + 0.75, C.s3, 'camera'],
+    [c.ease4, C.s3], [c.ease4 + 0.75, C.s4a, 'camera'],
+    [c.said - 0.05, C.s4a], [c.react + 0.35, C.s4b, 'camera'],
+    [c.result, C.s4b], [c.result + 0.5, C.s4r, 'camera'],
+    [c.world + 0.1, C.s4r], [c.world + 1.9, mapView, E.inOut],
+    [c.s7 - 0.1, { ...mapView, s: mapView.s * 1.05 }],
+    [c.s7 + 0.5, C.s7, E.whip],
+    [c.knotSeen + 0.2, C.s7], [c.untie + 0.3, C.s7b, E.camera],   // aproxima no cuidado do Tato
+    [c.end + 0.6, { ...C.s7b, s: C.s7b.s * 1.03 }],
+  ]);
+
+  // ------------------------------------------------------------ atuação
+  const guide = bakeTato({
+    seed: 11, marks: false,
+    moods: [
+      [0, 'listening', { gaze: -3, gazeY: 0, markAlpha: 0 }],
+      [c.notice, 'curious', { markAlpha: 0, gaze: v16 ? -4 : 3, gazeY: v16 ? 2 : -4 }],
+      [c.notice + 0.55, 'listening', { gaze: 0, gazeY: 0, wide: 0.35, brow: -4, markAlpha: 0 }],
+      [c.calma, 'speaking', { gaze: 0, gazeY: 0, markAlpha: 0 }],
+      [c.calmaEnd + 0.1, 'listening', { gaze: -2, gazeY: 2, markAlpha: 0, wide: .3 }],
+      [c.tap - 0.55, 'pointing', { arm: 6, left: 74, gaze: -4, gazeY: 3, lean: 5, markAlpha: 0 }],
+      [c.rung + 0.5, 'focused', { gaze: -3, gazeY: 3, markAlpha: 0 }],
+      [c.toGo - 0.2, 'encouraging', { arm: 24, left: 18, gaze: -2, gazeY: -1, markAlpha: 0 }],
+      [c.said, 'proud', { markAlpha: 0, spark: .3 }],
+      [c.react + 0.6, 'listening', { gaze: -3, markAlpha: 0, wide: .45 }],
+    ],
+    gestures: [[c.notice, 'notice'], [c.calma + dur('tatoCalma') * 0.6, 'nod'], [c.said, 'satisfied']],
+    blinks: [1.3, c.notice + 0.5, c.calmaEnd + 0.4, c.rung + 1.4, c.toGo + 1.6, c.reactEnd - 0.2],
+    speech: [{ visemes: tatoSpeech(V.lines.tatoCalma, c.calma) }],
+  }, duration);
+  const soraV = V.lines.soraAsk, soraR = V.lines.soraReact;
+  const soraBlinks = [0.95, 2.9, 5.1, 7.6, c.toGo - 0.5, c.reactEnd + 0.3, c.s7 + 0.4, c.s7 + 2.6];
+  const lookTato = v16 ? [-0.95, 0.55] : [-0.9, 0.7];
+  const soraLooks = [[0, [0, 0]], [c.uh + 0.25, [0.15, 0.35]], [c.uhEnd + 0.4, [0, 0]], [c.rung + 0.3, [0.25, 0.55]], [c.rung + 1.4, [0, 0]], [c.s7, lookTato], [c.untie + 0.5, [0.1, 0.1]]];
+  const soraFrame = (t) => {
+    const pose = t < c.soraAskEnd + 0.15 ? 'speak' : t < c.react - 0.15 ? (t > c.toGo - 0.2 ? 'listen' : 'wait') : t < c.reactEnd + 0.2 ? 'speak' : 'idle';
+    const expr = t < c.soraAskEnd + 0.1 ? 'smallSmile' : t < c.said ? 'listening' : 'smallSmile';
+    const e = { eyes: { look: soraLooks.reduce((a, l) => (l[0] <= t ? l[1] : a), [0, 0]) } };
+    const mouth = residentMouth(soraV, c.soraAsk, t, 0.85) || residentMouth(soraR, c.react, t, 0.85);
+    if (mouth) e.mouth = mouth;
+    const nod = Math.sin(clamp(inv(c.toGoEnd - 0.35, c.toGoEnd + 0.35, t)) * Math.PI) * 5 + (t > c.s7 ? Math.sin(clamp(inv(c.untie + 0.4, c.untie + 1.1, t)) * Math.PI) * 4 : 0);
+    const tilt = t > c.uh && t < c.toGo ? 4 * Math.sin(clamp(inv(c.uh, c.uh + 0.6, t)) * Math.PI / 2) : t > c.s7 ? -6 : 0;
+    e.head = { nod, rot: tilt };
+    const blink = soraBlinks.some((b) => t >= b && t < b + 0.13);
+    const b = (Math.sin(t / 3.8 * Math.PI * 2) + 1) / 2;
+    return { npc: { pose, expr, overlay: e, blink }, npcBreath: `scale(${(1 + 0.006 * b).toFixed(4)}, ${(1 + 0.012 * b).toFixed(4)})` };
+  };
+  tato7.bake({
+    seed: 5, marks: false,
+    moods: [
+      [0, 'idle'], [c.s7, 'listening', { markAlpha: 0, gaze: 0 }],
+      [c.knotSeen, 'curious', { gaze: -4, gazeY: 3, markAlpha: 0 }],
+      [c.desenrolo - 0.1, 'focused', { gaze: -4, gazeY: 2, left: 34, arm: -18, markAlpha: 0 }],
+      [c.untie + 0.6, 'proud', { markAlpha: 0, spark: .35 }],
+      [c.end, 'idle'],
+    ],
+    gestures: [[c.knotSeen, 'notice'], [c.desenrolo + 0.05, 'careful', 1], [c.untie + 0.55, 'satisfied']],
+    blinks: [c.s7 + 0.3, c.knotSeen + 0.7, c.untie + 0.9],
+    speech: [{ visemes: tatoSpeech(V.lines.tatoDesenrolo, c.desenrolo) }],
+  }, duration);
+  tatoEnd.bake({
+    seed: 3, marks: false,
+    moods: [[0, 'idle'], [c.end + 0.2, 'greeting', { markAlpha: 0 }], [c.end + 1.0, 'speaking', { markAlpha: 0 }], [c.ctaEnd + 0.1, 'encouraging', { markAlpha: 0, arm: 40 }], [c.ctaEnd + 1.0, 'idle', { wide: .45 }]],
+    gestures: [[c.end + 0.15, 'hop'], [c.ctaEnd + 0.3, 'wave']],
+    blinks: [c.end + 1.6, c.ctaEnd + 1.5, c.ctaEnd + 3.6],
+    speech: [{ visemes: tatoSpeech(V.lines.tatoCTA, c.cta) }],
+  }, duration);
+
+  // ------------------------------------------------------------ onda no palco do app
+  const mic = R.closed.mic;
+  const knotAt = (t) => { const k = E.out(inv(c.tap - 0.25, c.rung + 0.3, t)); const a = C.knot(false), b = C.knot(true); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)]; };
+  function cafeWave(t) {
+    const [kx, ky] = knotAt(t);
+    const m = C.mouth, up = v16 ? 1 : 0.55;
+    const pts = [[mic.cx, mic.cy + 6], [mic.cx + (kx - mic.cx) * 0.3, mic.cy - 60 * up], [kx - 14 * up, ky + 42 * up], [kx, ky], [kx - 30 * up, ky - 70 * up], m];
+    const path = pathFrom(pts, { samples: 220 });
+    let knotS = 0; { let bd = 1e9; for (let s = 0; s < path.total; s += 2) { const p = path.at(s), dd = Math.hypot(p.x - kx, p.y - ky); if (dd < bd) { bd = dd; knotS = s; } } }
+    const grow = E.out(inv(c.uh - 0.05, c.uh + 0.55, t));
+    const reach = E.inOut(inv(c.toGo + 0.05, c.toGoEnd + 0.2, t));
+    const head = lerp(0, knotS + C.knotLen * 0.55, grow) + Math.max(0, path.total - (knotS + C.knotLen * 0.55)) * reach;
+    if (head < 2) return '';
+    const W0 = V.lines.learnerToGo.words.map((w) => c.toGo + w.t - V.lines.learnerToGo.on);
+    const untie = W0.length >= 3 ? track([[W0[0] - 0.05, 1], [W0[1], 0.62, 'out'], [W0[2], 0.28, 'out'], [c.toGoEnd + 0.1, 0, 'out']])(t) : 1 - reach;
+    const formed = E.out(inv(c.uh, c.uh + 0.6, t)), loosen = 1 - 0.12 * E.out(inv(c.rung, c.rung + 0.8, t));
+    const knotK = formed * loosen * (t < c.toGo - 0.05 ? 1 : untie);
+    const speaking = t >= c.toGo - 0.1, voice = speaking ? V.lines.learnerToGo : V.lines.learnerUh, at = speaking ? c.toGo : c.uh;
+    const amp = (s) => 2.2 * up + 15 * up * envAt(voice, t - (head - s) / 520 - at + voice.on);
+    const pts2 = ribbon(path, { head, amp, wavelength: C.waveLen, phase: t * 9, step: v16 ? 6 : 3, knot: { s: knotS, len: C.knotLen, k: knotK, loops: 3, r: C.knotR, spin: (t - c.uh) * 0.9 } });
+    return ribbonSvg(pts2, C.ribbon, { glow: 0.45 });
+  }
+
+  // ------------------------------------------------------------ legendas
+  const captions = [
+    { start: c.soraAsk, end: c.soraAskEnd, who: 'Sora', text: 'For here or to go?', lang: 'en', inScene: true },
+    { start: c.uh, end: c.uhEnd, who: 'Você', text: 'Uh…', lang: 'pt', inScene: true },
+    { start: c.calma, end: c.calmaEnd, who: 'Tato', text: 'Calma. Aqui é treino.', lang: 'pt' },
+    { start: c.toGo, end: c.toGoEnd, who: 'Você', text: 'To go, please.', lang: 'en', inScene: true },
+    { start: c.react, end: c.reactEnd, who: 'Sora', text: 'Perfect. Coming right up!', lang: 'en', inScene: true },
+    { start: c.evelyn, end: c.evelynEnd, who: 'Evelyn', text: 'How long will you be staying?', lang: 'en', inScene: true },
+    { start: c.priya, end: c.priyaEnd, who: 'Priya', text: 'Tell me a little about yourself.', lang: 'en', inScene: true },
+    { start: c.desenrolo, end: c.desenroloEnd, who: 'Tato', text: 'Se enrolar, eu desenrolo.', lang: 'pt' },
+    { start: c.cta, end: c.ctaEnd, who: 'Tato', text: 'BataTalk. Comece grátis.', lang: 'pt', inScene: true },
+  ];
+  const subs = captions.filter((x) => !x.inScene);
+
+  // ------------------------------------------------------------ um quadro
+  const clock = (t) => `0:${String(Math.min(59, 5 + Math.floor(t))).padStart(2, '0')}`;
+  function render(t) {
+    const cm = cam(t);
+    applyCamera(world, cm, W, H);
+    const inCafe = t < c.world + 1.8 || t > c.s7 - 0.25;
+    const in7 = t > c.s7 - 0.25;
+    // ---------------- palco do café ----------------
+    const reveal = in7 ? 0 : E.out(inv(c.pull + 0.1, c.pull + 0.8, t));
+    // A escada fecha quando a resposta é registrada: na última etapa não há mais
+    // dica a mostrar (hintFor sem etapa atual → 0), como no app.
+    const helpOpen = t >= c.rung && t < c.said && !in7 ? 1 : 0;
+    const phase = in7 ? 'listening' : t < c.soraAskEnd ? 'speaking' : t < c.send ? 'listening' : t < c.said ? 'processing' : t < c.reactEnd + 0.1 ? 'speaking' : 'listening';
+    const level = t >= c.toGo - 0.05 && t <= c.toGoEnd + 0.1 ? envAt(V.lines.learnerToGo, t - c.toGo + V.lines.learnerToGo.on) : t >= c.uh - 0.05 && t <= c.uhEnd + 0.1 ? envAt(V.lines.learnerUh, t - c.uh + V.lines.learnerUh.on) : 0;
+    const tapK = (at) => (t >= at - 0.05 && t <= at + 0.45 ? inv(at - 0.05, at + 0.45, t) : 0);
+    if (inCafe) {
+      stage.frame({
+        t, phase, turn: 3, beatsDone: t >= c.said ? 4 : 3, spoken: t < c.react ? 'For here or to go?' : 'Perfect. Coming right up!', clock: clock(t),
+        captionPop: t >= c.react ? inv(c.react, c.react + 0.28, t) : 1,
+        hintsShown: helpOpen, rungPop: helpOpen ? inv(c.rung, c.rung + 0.28, t) : null,
+        voiceLevel: level, status: phase === 'listening' ? 'Fale em inglês, do seu jeito.' : '',
+        said: t >= c.said && !in7 ? 'To go, please.' : '', saidPop: inv(c.said, c.said + 0.28, t),
+        chip: t >= c.said && !in7 ? 'Entendido' : '', chipPop: inv(c.said + 0.06, c.said + 0.36, t),
+        guideSay: t >= c.said && !in7 ? 'Boa! Sora entendeu.' : '', guideBubble: t >= c.said && !in7 ? 1 : 0,
+        show: { top: reveal, dock: reveal, line: in7 ? 0 : 1, you: in7 ? 0 : 1, shade: in7 ? 0.45 : 1 },
+        tato: guide.pose(t), ...soraFrame(t),
+        wave: t < c.result + 0.3 ? cafeWave(t) : '',
+        uh: t >= c.uh && t < c.toGo ? { text: 'Uh…', x: knotAt(t)[0] + C.uhDX, y: knotAt(t)[1] + C.uhDY, o: pulse(t, c.uh + 0.15, c.toGo - 0.1, 0.25, 0.3), size: C.uhSize } : null,
+        tap: tapK(c.tap) ? { sel: '.pv2-hint', k: tapK(c.tap) } : tapK(c.send) ? { sel: '.pv2-mic', k: tapK(c.send) } : null,
+        hintPress: pulse(t, c.tap - 0.02, c.tap + 0.16, 0.06, 0.1), micPress: pulse(t, c.send - 0.02, c.send + 0.16, 0.06, 0.1),
+        result: in7 ? 0 : E.inOut(inv(c.result, c.result + 0.35, t)), resultPop: inv(c.result + 0.05, c.result + 0.6, t),
+      });
+    }
+    stage.show(inCafe);
+    fade(stage.box, in7 ? 1 : 1 - clamp(inv(c.world + 0.55, c.world + 1.35, t)));
+    // ---------------- marca ----------------
+    const brandK = pulse(t, c.brand, c.push + 0.25, 0.5, 0.3), catK = pulse(t, c.brand + 0.18, c.push + 0.25, 0.5, 0.3);
+    const bs = C.brandScale;
+    css(brandRow, C.brand.center ? { left: C.brand.x, top: C.brand.y + (1 - brandK) * 18, transform: `translateX(-50%) scale(${bs})`, transformOrigin: '50% 50%' } : { left: C.brand.x, top: C.brand.y + (1 - brandK) * 18, transform: `scale(${bs})` });
+    css(category, { left: C.category.x, top: C.category.y + (1 - catK) * 22, textAlign: C.category.align, transform: C.category.align === 'center' ? 'translateX(-50%)' : 'none', whiteSpace: 'nowrap' });
+    fade(brandRow, brandK); fade(category, catK);
+    // ---------------- textos ----------------
+    fade(scrim, pulse(t, c.title - 0.2, c.pull + 0.5, 0.4, 0.4) * 0.95);
+    title.frame(t, c.title, c.pull + 0.45, { stagger: 0.09, rise: 30 });
+    sub.y = t > c.s7 - 0.3 ? C.sub7 : C.sub;
+    sub.frame(t, subs);
+    slogan.frame(t, c.slogan, c.door1 + 0.25, { stagger: 0.08 });
+    fade(demo, Math.max(pulse(t, c.pull + 0.4, c.world + 0.5, 0.4, 0.3), pulse(t, c.door1 + 0.2, c.priyaEnd + 0.3, 0.3, 0.3)) * 0.95);
+    const dp = C.demoAt ? C.demoAt(t, c) : C.demo;
+    css(demo, { left: dp.x, top: dp.y });
+    // ---------------- mapa e onda pelo mundo ----------------
+    const mapOn = t > c.world - 0.05 && t < c.s7 + 0.45;
+    fade(mapImg, mapOn ? 1 : 0);
+    labels.forEach(({ i, n }, k) => {
+      const [x, y] = toScreen(cm, ...mw(ML.at[i]), W, H);
+      const o = pulse(t, c.slogan + 1.2 + k * 0.35, c.door1 + 0.15, 0.35, 0.3);
+      fade(n, o); css(n, { left: x, top: y + (v16 ? 40 : 34), fontSize: v16 ? 30 : 34 });
+    });
+    let back = '', front = '';
+    if (t >= c.world - 0.05 && t < c.s7 + 0.1) {
+      const route = [1, 2, 3, 4, 5, 6].map((i) => mw(ML.at[i]));
+      const exitPt = v16 ? [VW * 0.2, -40] : [VW * 0.12, VH + 60];
+      const ptsS = [[VW / 2, VH * 0.45], exitPt, ...route.slice(1)].map((p) => toScreen(cm, p[0], p[1], W, H));
+      const path = pathFrom(ptsS, { samples: 480 });
+      const head = path.total * E.inOut(inv(c.world, c.door2 + 0.3, t));
+      const tail = path.total * 0.985 * E.inOut(inv(c.world + 1.1, c.s7 + 0.1, t));
+      back = ribbonSvg(ribbon(path, { head, tail, amp: () => (v16 ? 6 : 5), wavelength: v16 ? 70 : 52, phase: t * 7 }), v16 ? 12 : 10, { glow: 0.6 });
+    }
+    // ---------------- portas ----------------
+    const doorOut = 1 - clamp(inv(c.s7 - 0.3, c.s7 + 0.1, t));
+    doors.forEach((d, k) => {
+      const open = inv(k ? c.door2 : c.door1, (k ? c.door2 : c.door1) + 0.5, t);
+      const o = E.spring(open) * doorOut;
+      const total = C.doors.w * 2 + C.doors.gap, x = W / 2 - total / 2 + k * (C.doors.w + C.doors.gap), y = C.doors.y;
+      css(d.n, { left: x, top: y + (1 - E.out(open)) * 60, transform: `scale(${(0.86 + 0.14 * E.spring(open)).toFixed(4)})`, transformOrigin: '50% 100%' });
+      fade(d.n, o > 0.001 ? Math.min(1, o * 1.3) : 0);
+      const [at, voice, line] = k === 0 ? [c.evelyn, V.lines.evelynAsk, 'How long will you be staying?'] : [c.priya, V.lines.priyaAsk, 'Tell me a little about yourself.'];
+      const speaking = t >= at - 0.05 && t <= at + (voice.off - voice.on) + 0.1, mouth = residentMouth(voice, at, t, 0.8);
+      if (o > 0.001) d.st.frame({ t, phase: speaking ? 'speaking' : 'listening', spoken: line, show: { top: 0, dock: 0, line: 1, you: 1, shade: 0.6 }, guideBubble: 0, guideSay: '', npc: { pose: speaking ? 'speak' : 'listen', expr: speaking ? 'smallSmile' : 'listening', overlay: mouth ? { mouth } : undefined }, tato: guide.pose(c.react + 0.7 + ((t * 0.5) % 2)) });
+      fade(d.lab, o * pulse(t, (k ? c.door2 : c.door1) + 0.45, c.s7 - 0.1, 0.35, 0.2));
+      css(d.lab, { left: x + C.doors.w / 2, top: y + C.doors.h + C.doors.label, fontSize: C.doors.labelSize });
+      if (o > 0.05) {
+        const enter = E.out(inv((k ? c.door2 : c.door1) + 0.25, (k ? c.door2 : c.door1) + 0.95, t));
+        const p = pathFrom([[x + C.doors.w / 2, y + C.doors.h + 50], [x + C.doors.w / 2, y + C.doors.h - 20], [x + C.doors.w * 0.47, y + C.doors.h * 0.66]], { samples: 40 });
+        front += ribbonSvg(ribbon(p, { head: p.total * enter, amp: () => 4, wavelength: 40, phase: t * 8 }), v16 ? 11 : 9, { opacity: doorOut });
+      }
+    });
+    // ---------------- 7. o nozinho ----------------
+    if (in7) {
+      const [kx, ky] = toScreen(cm, C.knot7[0], C.knot7[1], W, H);
+      const zoom = cm.s / C.s7.s;    // o Tato pertence ao palco: cresce junto com a aproximação
+      const pos = { x: kx + C.tato7.dx * zoom, y: ky + 4 * zoom, h: C.tato7.h * zoom };
+      tato7.frame(t, { ...pos, o: clamp(inv(c.s7 - 0.05, c.s7 + 0.3, t)) * (1 - clamp(inv(c.end + 0.05, c.end + 0.35, t))) });
+      const hand = tato7.hand('left', pos);
+      const lift = E.inOut(inv(c.desenrolo, c.desenrolo + 0.6, t));
+      const nx = lerp(kx, hand[0], lift), ny = lerp(ky - 10, hand[1], lift);
+      const pull = E.inOut(inv(c.untie - 0.15, c.untie + 0.55, t));
+      const len = lerp(v16 ? 60 : 58, v16 ? 520 : 420, pull);
+      const zip = E.in(inv(c.untie + 0.65, c.end + 0.1, t));
+      const p = pathFrom([[nx, ny], [nx - len * 0.5, ny + pull * 18], [nx - len, ny + pull * 6]], { samples: 60 });
+      const shift = zip * (v16 ? 900 : 760);
+      const pts = ribbon(p, { head: p.total, tail: 0, amp: () => pull * 5, wavelength: 38, phase: t * 10, knot: { s: p.total * 0.5, len: p.total, k: 1 - pull, loops: 3, r: v16 ? 14 : 13, spin: t * 3 } }).map(([x, y]) => [x - shift, y]);
+      front += ribbonSvg(pts, 9, { opacity: clamp(inv(c.s7, c.s7 + 0.25, t)) });
+    } else fade(tato7.n, 0);
+    if (waveBack.dataset.d !== back) { waveBack.dataset.d = back; waveBack.innerHTML = back; }
+    if (waveFront.dataset.d !== front) { waveFront.dataset.d = front; waveFront.innerHTML = front; }
+    // ---------------- 8. convite ----------------
+    const endK = clamp(inv(c.end - 0.05, c.end + 0.5, t));
+    fade(endBox, endK > 0.001 ? 1 : 0);
+    if (endK > 0.001) {
+      css(endBg, { clipPath: `circle(${(E.inOut(endK) * Math.hypot(W, H) * 1.05).toFixed(1)}px at 0px ${(H * 0.62).toFixed(0)}px)` });
+      const ip = (a) => E.out(inv(a, a + 0.5, t));
+      if (v16) {
+        tatoEnd.frame(t, { x: 520, y: 900, h: 620, o: ip(c.end + 0.05) });
+        css(endBrand, { left: 900, top: 190 + (1 - ip(c.cta - 0.1)) * 20, transform: 'scale(1.1)', transformOrigin: '0 50%' }); css(endSig, { left: 900, top: 330 + (1 - ip(c.sig)) * 26, fontSize: 84 });
+        css(endCta, { left: 900, top: 640 + (1 - ip(c.cta + 0.45)) * 24 }); css(endFine, { left: 906, top: 778 + (1 - ip(c.cta + 0.75)) * 16 });
+      } else {
+        tatoEnd.frame(t, { x: W / 2, y: 650, h: 360, o: ip(c.end + 0.05) });
+        css(endBrand, { left: W / 2, top: 682 + (1 - ip(c.cta - 0.1)) * 20, transform: 'translateX(-50%) scale(.92)', transformOrigin: '50% 50%' });
+        css(endSig, { left: W / 2, top: 796 + (1 - ip(c.sig)) * 26, transform: 'translateX(-50%)', fontSize: 64, whiteSpace: 'nowrap' });
+        css(endCta, { left: W / 2, top: 978 + (1 - ip(c.cta + 0.45)) * 24, transform: 'translateX(-50%)' });
+        css(endFine, { left: W / 2, top: 1108 + (1 - ip(c.cta + 0.75)) * 16, transform: 'translateX(-50%)', fontSize: 30 });
+      }
+      fade(endBrand, ip(c.cta - 0.1)); fade(endSig, ip(c.sig)); fade(endCta, ip(c.cta + 0.45)); fade(endFine, ip(c.cta + 0.75));
+      const r = endCta.getBoundingClientRect();
+      const pts = v16 ? [[-40, 960], [380, 1000], [760, 930], [r.left - 14, r.top + r.height / 2]] : [[-40, 1150], [260, 1180], [r.left - 6, r.top + r.height / 2 + 30]];
+      const p = pathFrom(pts, { samples: 160 });
+      const draw = E.inOut(inv(c.end - 0.05, c.cta + 0.6, t));
+      const e = ribbonSvg(ribbon(p, { head: p.total * draw, amp: () => 6 * (1 - draw * 0.6), wavelength: 64, phase: t * 6 }), 13, { glow: 0.5 });
+      if (endWave.dataset.d !== e) { endWave.dataset.d = e; endWave.innerHTML = e; }
+    }
+  }
+
+  const fast = [[c.pull, c.pull + 1.2, 4], [c.push, c.push + 0.8, 4], [c.ease4, c.ease4 + 0.8, 3], [c.said, c.react + 0.4, 3], [c.world, c.world + 2.0, 5], [c.door1, c.door1 + 0.5, 3], [c.door2, c.door2 + 0.5, 3], [c.s7 - 0.15, c.s7 + 0.55, 6], [c.untie + 0.6, c.end + 0.2, 4], [c.end - 0.1, c.end + 0.6, 4]];
+  const samples = (t) => { for (const [a, b, n] of fast) if (t >= a && t <= b) return n; return 2; };
+  window.__debug = { cam, R, C, mapView };
+  return { duration, cues: c, captions, audio: A.items, samples, render, safe: SAFE[format], async ready() { return true; } };
+}

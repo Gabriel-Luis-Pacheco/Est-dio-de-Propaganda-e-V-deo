@@ -1,0 +1,22 @@
+REELS v3 — 10/12/2026 (v1 e v2 continuam nas pastas antigas)
+
+VOZES (gênero errado corrigido — 14 falas regeradas, ~1.333 caracteres do plano ElevenLabs)
+- A voz "tio" (Sergio) media 240–320 Hz: soava aguda/feminina em pais e tios.
+  Trocada por voz masculina grave (Gustavo) em:
+  04 pai do GPS, 05 dono do café, 07 tio do app, 10 Roberto. Agora ~115–200 Hz.
+- 10 a chefe (personagem mulher) falava com voz masculina → agora voz feminina.
+- 05, 06, 07: falas do gringo regeradas com entrega mais grave e calma.
+
+DESIGN / ANIMAÇÃO / HOOK
+- 08 gamer: gancho novo — o vídeo abre 1 s na tela do jogo (mira, munição, clarões
+  sincronizados com os tiros) e corta para o Caio gritando.
+- 10 sobrinho: a cena "embaixo da mesa" agora tem tampo e pés de mesa, luz baixa.
+- 02 vó: o agente usa farda sem avental; no final ele está com a coxa de frango.
+- 04 GPS: "Recalculating" cabia cortado na tela do GPS → corrigido.
+- 06 crush: texto do chat no celular maior (legível no celular).
+- 09 Alexa: o card "Pedido confirmado" sai antes da reação final da mãe.
+- 03 primo: pose inicial sem braços cruzando o rosto.
+- 05 café: plano final mais fechado.
+
+QC técnico: os 11 passaram (h264, loudness, true peak; sem trechos pretos, congelados ou mudos).
+Não ouvido por humano — ouça antes de postar.
