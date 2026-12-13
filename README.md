@@ -8,6 +8,7 @@ git clone https://github.com/Gabriel-Luis-Pacheco/skill-propaganda-batatalk.git 
 Se já instalou via clone, faça git pull; se houver mudanças locais, faça backup antes de sincronizar. Para Codex, use a pasta de skills configurada pelo seu ambiente. Comece em [SKILL.md](SKILL.md).
 
 ## Estrutura
+- **conhecimento/** — tudo o que aprendemos com ~40 Reels/TikToks (out–dez/2026): 15 regras, guias 01–09 (formatos, dados, roteiro, ritmo, vozes, personagens, legendas, reelkit, feedback do fundador) + material bruto (memórias, pesquisas, legendas, roteiros, código).
 - references/reference-lab.md — 25 MP4 estudados por amostragem visual, mecanismos e recomendações.
 - references/upstream-audit.md — regras concretas de 15 SKILL.md oficiais consultados.
 - docs/validation-2026-11-25.md — testes reais, limites e reprovação criativa da prova técnica.
