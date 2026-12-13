@@ -1,0 +1,6 @@
+# instalados localmente; refazer com tools/README.md
+tools/**/node_modules/
+tools/toolchain/bin/
+tools/remotion/out/
+__pycache__/
+*.pyc

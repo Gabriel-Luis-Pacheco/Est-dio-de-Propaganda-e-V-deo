@@ -83,3 +83,23 @@ export function springTrack(targets, k, d, start = targets[0]?.[1] ?? 0) {
   for (const [t, v] of targets.slice().sort((a, b) => a[0] - b[0])) { steps.push([t, v - prev]); prev = v; }
   return (t) => steps.reduce((x, [t0, dv]) => x + dv * springStep(t - t0, k, d), start);
 }
+
+/**
+ * Piscadas irregulares e deterministas (função pura da semente e da duração).
+ * Intervalo 2–4,8 s, ~1 em 6 dupla; nunca antes de 0,6 s (quadro 0 é a capa)
+ * nem nos últimos 0,35 s (emenda do loop).
+ */
+export const BLINK_LEN = 0.12;
+export function blinkTimes(seed, duration) {
+  let h = 2166136261;
+  for (const ch of String(seed)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const rand = rng(h);
+  const out = [];
+  const end = duration - 0.35 - BLINK_LEN;
+  for (let t = 0.6 + rand() * 2.2; t <= end; t += 2 + rand() * 2.8) {
+    out.push(t);
+    if (rand() < 0.17 && t + 0.26 <= end) out.push(t + 0.26);
+  }
+  return out;
+}
+export const isBlinking = (times, t) => times.some((b) => t >= b && t < b + BLINK_LEN);

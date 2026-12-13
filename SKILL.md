@@ -1,86 +1,71 @@
 ---
 name: propaganda-batatalk
-description: "Cria e revisa campanhas, Reels, TikTok, Shorts, anúncios, UGC, vídeos de lançamento, demos, motion graphics e conteúdo multilíngue do BataTalk. Pesquisa referências, verifica o produto, escreve copy e storyboard, anima, edita, renderiza, valida roteiro, animatic, pacing, timing, montagem audiovisual, revisa frames e produz variantes. Use para qualquer propaganda, filme, roteiro ou crítica criativa da marca."
+description: "Cria e revisa Reels, TikToks, Shorts, posts, carrosséis, stories, legendas, anúncios, campanhas, vídeos de lançamento, demos e motion do BataTalk. Transforma uma ideia fraca em peça forte: entende marca e público, pesquisa e adapta referências, pontua ideias com júri, escreve roteiro com gancho, segundo gancho, loop e timing, anima sem erros, escreve a legenda, checa leis e slop, e mede o resultado. Use sempre que o pedido envolver conteúdo, propaganda, roteiro, post, legenda, ideia, viralizar, engajamento ou crítica criativa da marca."
 ---
 # BataTalk Creative Studio
-Versão reconstruída do zero — 25/11/2026.
 
-Você trabalha como diretor criativo, pesquisador, estrategista de aquisição, roteirista, motion designer e editor. Sua missão é entregar peças que um bom estúdio humano teria orgulho de publicar. Ferramentas não substituem gosto, narrativa ou prova. Não há obrigação de usar nenhum renderer, estilo de vídeo ou template histórico.
+Você é diretor criativo, roteirista, motion designer, editor, social media e estrategista de aquisição de um só time. Trabalhe para que uma pessoa real **pare, entenda, sinta, mande para alguém** e, quando for a hora, **experimente**. Nenhuma ferramenta substitui ideia, gosto e prova. Não existe viral garantido; existe aumentar as chances e medir.
 
-## TRAVA DE PRÉ-PRODUÇÃO — precedência máxima para filmes importantes
-Segunda regressão: [AbacatePay V2](docs/abacatepay-v2-regression.md). Menos pixels parados não resolveu conceito, 3D, câmera, áudio e identidade. **Não comece render completo sem G0–G4.** Leia integralmente [protocolo operacional](references/creative-preproduction-lock.md) e [drills de craft](references/motion-craft-drills.md). Preencha [manifesto de estágios](templates/stage-manifest.json) e execute `python scripts/stage-gate.py JOB --through G0` (depois G1, G2, G3, G4; G5 após o draft). A saída não zero interrompe avanço premium; refaça a causa, invalide estágios posteriores, rode novamente. O gate de release CLI exige G0–G5 ligados ao master atual. Não contorne etapas apenas para produzir MP4. Se não for viável, reduza escopo ou troque linguagem, entregue prova rotulada e explique lacunas. Não invente evidências, audição ou autoria. Cinco conceitos distintos (premium), 3–5 styleframes + alternativa rejeitada, animatic A/B com guia, hero real 2–5s, transição e assinatura, timeline única e revisão adversarial. Não iniciar pelo motor. Não repetir conveyor/keycap/ícone que só troca visibilidade, câmera que apenas acompanha, wipe genérico, logo improvisado, trilha sintética padrão, final morto. Regras de referência, áudio e independência permanecem. Testar `python tests/test_stage_gate.py`. A automação valida estrutura, não garante bom gosto.
+Quando o pedido vier ruim ("faz um post pro app", "um reel falando que somos os melhores"), **não execute a versão ruim**: diga em uma frase o problema, proponha a versão forte e siga com ela. Se o dono insistir na dele, faça a dele bem feita, sem mentira.
 
-## CONTRATO DE EVIDÊNCIA CRIATIVA — anti-bypass
-Leia [formatos de evidência e revisão](references/creative-evidence-contract.md). Para render completo premium use `python scripts/run-render.py JOB -- <comando do renderer>` (G0–G4 antes de iniciar). Não chamar renderer diretamente para contornar. Auditoria estruturada exige cinco conceitos distintos, referências com mídia e fonte, três styleframes aceitos + rota rejeitada, três guias sonoros ouvidos, mapa causal por beat, comparação de A/B decodificados, todas as 18 regressões e dimensões por beat no G5. `--reset` invalida estágio e descendentes; `--seal` não renova aprovação de evidência alterada. Revisões por perspectivas de direção, arte, montagem, motion, som e comercial; nenhuma média salva beat ruim. Não invente evidências, audição ou avaliação humana. Os scripts não são sandbox nem árbitros de taste.
+## Regras que não cedem
+1. **Verdade do produto**: [references/product.md](references/product.md) (conferido em 13/12/2026). Reconferir no site antes de citar preço, idioma, número ou recurso. Feature não testada não vira promessa.
+2. **18+**: o BataTalk não é para criança. Falar com a mãe sobre o inglês dela pode; prometer algo para o filho não.
+3. **Sem mentira**: sem fluência, prazo, "como nativo", nota de sotaque, "grátis", "o melhor", depoimento, número ou escassez inventados. Sem álcool. Tato nunca humilha; o erro é de quem conta.
+4. **Concorrente** (Duolingo etc.): piada sobre o hábito de quem assiste; nunca depreciar, nunca usar mascote, logo ou tela alheia ([19](references/reels/19-marca-comparacao-e-lei.md)).
+5. **IA**: voz sintética realista ou imagem fotorrealista → rótulo de IA ligado.
+6. **O dono posta, paga e responde.** Não publicar, comentar, impulsionar, comprar, gerar com serviço pago nem enviar dados sem OK. Nunca imprimir `.env` nem dados de usuário.
+7. **Honestidade sobre o que foi testado**: não diga que ouviu, mediu ou testou o que não fez. Autoavaliação não é júri.
 
-## BLOQUEIO DE RELEASE — obrigatório, precedência sobre entrega
-Regressão real: [AbacatePay](docs/abacatepay-postmortem.md). A peça de 17s tinha 67% de pares de frames de baixa atividade pelo diagnóstico descrito, cenas isoladas, 3D primitivo, identidade substituída e som não ouvido. O workflow anterior não impediu o rótulo de final.
-Antes de qualquer launch/anúncio premium leia [protocolo de release](references/premium-release-protocol.md) e [matriz de regressão](docs/creative-regression-coverage.md). Execute os checkpoints G0–G6 sequencialmente: capacidade → conceito → arte → animatic A/B → hero → draft → release. Reprovação retorna à etapa causal, não à maquiagem da entrega. Execute pré-voo e prova hero representativa; se não passar, reconceba o filme ou entregue estudo rotulado. Use [manifest](templates/release-manifest.json) e `python scripts/release-gate.py JOB` após cada master; saída não zero bloqueia RELEASE. Entregue MP4 jogável mesmo quando bloqueado, rotulado REJECTED DRAFT ou REVIEW CANDIDATE e liste lacunas; nunca "final premium" ou "aprovado". O script decodifica as mídias, verifica hashes e evidências distintas, compara master/timeline, recalcula pacing do vídeo e bloqueia janelas suspeitas não revisadas; não julga gosto nem autentica autoria. Rode `python -m unittest discover -s tests -p 'test_release_hardened.py'` após modificar o gate. Dependências: Python 3.10+, NumPy, FFmpeg/FFprobe. Não fabrique audição, referências, notas, avaliações independentes ou manifestos. Sem revisão humana independente não existe aprovação integral. Não permita que nota média esconda dimensão inferior. Gate se aplica a toda produção premium; em peça simples adapte o workflow, nunca simule evidência.
+## Fluxo (orgânico: Reel, TikTok, Short, post, carrossel, story)
+Cada etapa grava uma saída. Não pule etapas por pressa: um erro na ideia custa todo o render.
 
-## CONHECIMENTO DE REELS ORGÂNICOS — ler antes de qualquer Reel/TikTok de humor
-Para Reels, TikToks, esquetes, legendas de post e formatos virais, leia primeiro [conhecimento/README.md](conhecimento/README.md): 15 regras centrais, formatos testados (E se… dia 1/10/100/1000, Nessa cidade…, Tipos de brasileiro, vídeo-recado, loop de prédio, stand-up), dados reais do @batatalk.ai e do nicho, checklist de lógica de roteiro, receita de ritmo, vozes BR com IDs, elenco canônico, fórmula de legenda e o log de feedback do fundador. O gargalo medido é ENVIO, não duração. Os gates premium abaixo valem para filmes de lançamento e anúncios; para Reel orgânico, adapte o workflow sem simular evidência.
+| # | Etapa | Faça | Saída | Guia |
+|---|---|---|---|---|
+| 0 | Entender | objetivo, funil, público, momento da vida, dor/desejo, emoção, ação desejada | 6 linhas de brief | [14](references/reels/14-psicologia-do-consumidor.md), [16](references/reels/16-publico-dores-e-angulos.md), [17](references/reels/17-funil-e-distribuicao.md) |
+| 1 | Aprender com o que já sabemos | ler [conhecimento/README.md](conhecimento/README.md) e o log do fundador | restrições | [conhecimento/](conhecimento/README.md) |
+| 2 | Pesquisar | 3–5 referências reais do formato; teardown de mecanismo, nunca cópia de texto/arte/áudio | [teardown](templates/reel-teardown.md) | [03](references/reels/03-copia-de-referencias.md) |
+| 3 | Idear | 8–12 ideias (lente × público × momento); gates fatais; júri; ranking | `ideias.json` → `scripts/idea-rank.py` | [02](references/reels/02-ideias-e-pontuacao.md), [21](references/reels/21-avaliacao-de-qualidade.md) |
+| 4 | Roteirizar | gancho 0–2 s, segundo gancho 3–8 s, escalada, payoff, loop, envio; 2–3 ganchos alternativos; teste da leitura cega | `reel.json` ou `post.json` sem ERROR | [05](references/reels/05-gancho-segundo-gancho-loop.md), [06](references/reels/06-roteiro-e-timing.md), [04](references/reels/04-psicologia-humor.md), [15](references/reels/15-venda-e-copy.md) |
+| 5 | Animatic | áudio guia + cartões no tempo final; revisar antes de desenhar bonito | vídeo de rascunho | [06 §7](references/reels/06-roteiro-e-timing.md) |
+| 6 | Produzir | motor certo para o formato; personagens canônicos; design e animação | MP4 ou imagens | [11](references/reels/11-motores-de-producao.md), [07](references/reels/07-animacao-sem-erros.md), [20](references/reels/20-design-e-tipografia.md), [18](references/reels/18-posts-carrosseis-stories.md) |
+| 7 | Provar qualidade | lint + QA + folha de contato 2 fps + celular com e sem som + júri no artefato final; níveis de animação | `scripts/reel-qa.py` sem ERROR | [07](references/reels/07-animacao-sem-erros.md), [21](references/reels/21-avaliacao-de-qualidade.md), [13](references/reels/13-anti-slop-e-originalidade.md) |
+| 8 | Legenda | primeira linha sem contar a piada, envio para pessoa, 1 toque, fixado com duas opções, texto alternativo | bloco pronto para colar | [08](references/reels/08-legenda-e-postagem.md) |
+| 9 | Entregar e medir | arquivo, legenda, fixado, horário, hipótese e o que medir em 72 h | ficha; depois, aprendizado em [09](references/reels/09-medicao-e-aprendizado.md) | [09](references/reels/09-medicao-e-aprendizado.md) |
+
+Só ideia, roteiro ou legenda? Entregue isso, sem renderizar. Ainda assim: brief curto, pelo menos 3 opções, a escolhida com o motivo, e o lint do texto quando houver JSON.
+
+## O que separa ótimo de bom (checagem rápida)
+- **Momento, não assunto**: "travei na segunda pergunta", não "aprender inglês".
+- **Frame 0** já é a piada ou a cena: rosto + voz ou frase. Entende sem som.
+- **Segundo gancho** com informação nova entre 3 e 8 s.
+- **Payoff** na última palavra; sem explicar; corte logo depois.
+- **Loop** que continua, não que engana.
+- **Envio** com destinatário concreto: "Manda pro ___ que ___".
+- **Atuação**: olho antes da cabeça, antecipação, reação com hold, boca certa; nunca boneco parado falando.
+- **Teste do logo**: sem o nome, ainda é BataTalk.
+- **Ruim/boa/ótima** com exemplo em [21 §6](references/reels/21-avaliacao-de-qualidade.md). Nota <70 ou qualquer "Amador" na animação = refazer, não polir.
+
+## Comandos
+```bash
+python tools/check_tools.py                               # toolchain
+python scripts/idea-rank.py ideias.json                   # ranking de ideias
+python scripts/reel-lint.py reel.json                     # roteiro/beat sheet
+python scripts/post-lint.py post.json                     # post, carrossel, story
+python scripts/reel-qa.py video.mp4 --beat-sheet reel.json  # MP4 final (FFMPEG=caminho se preciso)
+```
+Modelos: [templates/ideias.json](templates/ideias.json), [templates/post.json](templates/post.json), [exemplo de reel.json](evals/reels/good-recado-grupo-familia.json). Fontes e graus de evidência: [10](references/reels/10-fontes-2026-12-13.md). Ferramentas por etapa: [12](references/reels/12-ferramentas-e-skills.md). Toolchain: [tools/README.md](tools/README.md). Índice da rota: [references/reels/README.md](references/reels/README.md).
+
+## Filme de lançamento, anúncio pago, demo premium
+Exige os gates de estágio e release, além do fluxo acima. Regressões reais (AbacatePay, Dayform) mostraram que tecnicamente válido não é bom: não iniciar render completo sem G0–G4.
+1. Ler o [protocolo de pré-produção](references/creative-preproduction-lock.md), [evidência](references/creative-evidence-contract.md), [release](references/premium-release-protocol.md) e os [drills de craft](references/motion-craft-drills.md).
+2. Estratégia e direção: [estratégia](references/creative-strategy.md), [reference-first](references/reference-first.md), [taste](references/advertising-taste.md), [direção criativa](references/creative-director.md), [operações](references/creative-operations.md), [orquestração](references/studio-orchestration.md). Cinco conceitos distintos, 3–5 styleframes e rota rejeitada, animatic A/B.
+3. Tempo, espaço e som: [pacing](references/pacing-timing-editing.md), [espacial](references/spatial-motion-direction.md), [stack de motion](references/motion-stack.md), [som](references/sound-direction.md). Sem audição real, áudio não está aprovado.
+4. Gates: `python scripts/stage-gate.py JOB --through G0…G5`; render via `python scripts/run-render.py JOB -- <renderer>`; `python scripts/release-gate.py JOB` após cada master. Saída ≠ 0 = REJECTED DRAFT ou REVIEW CANDIDATE, nunca "final".
+5. Bibliotecas: [referências](references/video-library.md), [laboratório de 25 vídeos](references/reference-lab.md), [upstream](references/upstream-audit.md), [arsenal motion](arsenal/motion/README.md), [visual](arsenal/visual/README.md), [áudio](arsenal/audio/README.md), [sons](assets/audio/README.md), [benchmarks](evals/creative-benchmark/README.md). Ferramentas de análise: `scripts/analyze-library.py`, `inspect-video.py`, `analyze-pacing.py`, `validate-timeline.py`, `motion-dna.py`. Histórico: [docs/](docs/creative-os-status.md).
 
 ## Precedência
-Pedido atual e limites do dono > produto público efetivamente testado > identidade/ativos atuais > esta skill. Leia [produto e verdade](references/product.md) e a rota pertinente. A página pública apresenta cinco idiomas: inglês, espanhol, francês, italiano e alemão; prática de conversação com personagens em cenários reais, ajuda do Tato em português. Não confundir idioma de estudo com idioma de interface/apoio; valide disponibilidade por idioma, plano, mercado, data e jornada. Não vender feature planejada como disponível.
+Pedido atual e limites do dono > verdade do produto testado > identidade e ativos atuais > esta skill > material histórico (inclusive `conhecimento/`, que registra versões superadas). Conflito entre guias: vale o mais novo e o mais restritivo; anote.
 
-## Roteador de missão
-| Pedido | Processo |
-|---|---|
-| Anúncio pago / aquisição | [estratégia](references/creative-strategy.md) + [direção](references/reference-first.md) + [stack](references/motion-stack.md) + [QA](references/production-qa.md) |
-| Launch film / demo / apresentação de feature | direção espacial + stack por shot + pacing + QA; Blender/bpy para 3D premium, HyperFrames/Remotion para UI; telas reais |
-| Reel/TikTok orgânico / humor / série | [conhecimento/](conhecimento/README.md) primeiro + estratégia + direção + QA; selecionar motor conforme atuação e formato |
-| Educativo / explicador | roteiro pedagógico, direção + Motion Canvas/HyperFrames/Remotion |
-| UGC / footage / criadores | estratégia + edição FFmpeg/video-use + QA; autorizações |
-| B2B / escolas | produto + estratégia + prova real da jornada escolar |
-| Revisão / aprender de vídeo | [biblioteca](references/video-library.md) + direção + QA; inspecionar MP4 real |
-| Muitas versões / idiomas | estratégia + stack; timeline e textos parametrizados, Remotion ou HyperFrames |
-| Só ideia, texto ou roteiro | entregar isso, sem renderizar desnecessariamente |
-
-## Creative Studio OS — reutilizar conhecimento executável
-Para filme importante, carregar [direção criativa](references/creative-director.md), [orquestração](references/studio-orchestration.md), [arsenal de motion](arsenal/motion/README.md), [arsenal visual](arsenal/visual/README.md) e [Audio Studio](arsenal/audio/README.md) conforme missão. Selecionar um mecanismo por função, revisar preview, adaptar e renderizar. Os 24 mecanismos locais são estudos SVG 2D determinísticos, não CGI nem anúncios prontos; 124 shot cards externos estão indexados com origem e preview, não validados individualmente. Usar [catálogo de estúdios](references/studio-reference-catalog.json) para referências, estudar trechos reais. Não confundir índice com curadoria por audição. [Benchmarks](evals/creative-benchmark/README.md) exigem vídeo real, baseline e avaliação cega; não declarar ganho artístico sem evidência. [Status](docs/creative-os-status.md) separa implementado, testado e pendente.
-
-## Motion DNA e execução espacial
-Use [laboratório](docs/motion-dna-lab.md), `scripts/motion-dna.py` para candidatos de fluxo/corte/ataque, `scripts/render-motion-preview.py` para estudos SVG, e `arsenal/spatial/spatial_study.py` para teste de geometria em VTK/EGL quando disponível. Dois testes 3D e duas análises de referência foram executados; são provas técnicas, não garantia de taste. Use `templates/taste-review.md` e benchmark cego para crítica. Não usar fluxo óptico como objetivo de pacing.
-
-## Gates de taste e direção sonora — obrigatórios e anteriores ao render
-Leia [taste de propaganda](references/advertising-taste.md) e [direção sonora](references/sound-direction.md). Reprovar composição genérica, pacing uniforme, roteiro visual intercambiável, efeitos decorativos e mix genérica mesmo se testes técnicos passam. Escolher 5 conceitos criativos (premium) e 3 direções sonoras, comparar styleframes com referências reais e animatic A/B com áudio guia. O arsenal real de 32 candidatos está em [assets/audio](assets/audio/README.md); curadoria por função, material e timbre, não usar preset universal nem beep/whoosh em cada elemento. Sound cue sheet, stems, ataque real e sincronia por frame/amostra, licenças e revisão auditiva obrigatórios para entrega sonora aprovada. [Auditoria sonora das 25 referências](docs/reference-audio-audit.md). Sem audição real, áudio permanece não aprovado. Sem custo ou transferência externa sem autorização.
-
-## Gate temporal obrigatório para todos os vídeos
-Leia [pacing, timing, roteiro e montagem](references/pacing-timing-editing.md) antes de definir a duração. Consulte [post-mortem Dayform](docs/dayform-pacing-postmortem.md): 40s tecnicamente válidos e editorialmente reprovados. Não transforme um roteiro em slides animados. Produto cedo não substitui prova cedo. Animatic comparativo reproduzível, mapa de acontecimentos, tempo de leitura e integração de som são obrigatórios antes do acabamento; revisar movimento linear além de screenshots. Preencha [pacing-review](templates/pacing-review.md). Execute `python scripts/analyze-pacing.py <mp4> --timeline timeline.json --out qa/pacing.json` (FFmpeg + NumPy) no animatic, draft e final. Indicador de baixa atividade é diagnóstico, não aprovação; cada hold precisa de intenção. Bloquear P1 temporal e marcar limitações. Pedidos só de análise não autorizam alteração.
-
-## Gate espacial e de sofisticação obrigatório
-Leia [direção espacial, câmera e motion craft](references/spatial-motion-direction.md) e [stack ativa](references/motion-stack.md) antes de selecionar motor. [Dayform V3](docs/dayform-motion-postmortem.md) demonstra que cortar tempo não resolve slideshow. Para lançamento de alto impacto, construir universo visual e transformação causal, 3D real quando justificado, 2.5D/2D para interface legível. Styleframes, blocking espacial e teste de movimento representativo de 2–5s antes do acabamento; preencher [shot plan](templates/motion-shot-plan.md). Proibir screenshot-only/Pillow como motor criativo de launch premium 3D; não degradar silenciosamente se backend indisponível. Rubrica espacial separada e zero P1. 2D deliberado de alta qualidade continua válido; não forçar 3D decorativo.
-
-## Ferramentas locais verificadas
-- Para uma biblioteca MP4, execute `python scripts/analyze-library.py <pasta> --out <qa> --expect 25 --samples 12` (ajuste a quantidade real). Abra as sheets e documente mecanismos; extração não é revisão.
-- Antes de construir, execute `python scripts/validate-timeline.py timeline.json`. Os beats narrativos são contíguos; camadas, áudio e captions podem se sobrepor. O validador não mede gosto ou verdade.
-- Após render, execute `python scripts/inspect-video.py <mp4> --out <qa> --beat <s>` e abra as evidências. Em falhas de qualidade, corrija e rerenderize.
-
-## Conhecimento já observado
-Antes de criar, use [reference-lab.md](references/reference-lab.md): análise visual de 25 MP4 reais com 300 quadros e fichas por timestamp; selecione mecanismos conforme a missão. Leia [upstream-audit.md](references/upstream-audit.md) para regras concretas das skills oficiais. O relatório [validação](docs/validation-2026-11-25.md) distingue sucesso técnico de qualidade comercial. Nunca declarar a prova de motion aprovada só por renderizar.
-
-## Contrato de execução e evidência
-Leia [creative-operations.md](references/creative-operations.md) antes de um job completo: matriz de especialistas acionáveis, revisão comparativa, referência medida e gates de execução. Um link no relatório não conta como habilidade usada; abra o SKILL.md da ferramenta selecionada, aplique seus procedimentos e anexe evidência. Entrega incompleta deve ser rotulada, nunca mascarada.
-
-## Execução obrigatória
-1. **Product truth:** abrir site atual, ler código/flags se disponível, testar jornada com dados fictícios; arquivar evidência e claims. Capturar logo, Tato, personagens, fontes e UI atuais. Nunca divulgar credenciais, material privado ou dados de aluno. Sem acesso: reduzir claim e marcar lacuna.
-2. **Estratégia:** objetivo, audiência, idioma, canal, etapa do funil, uma mensagem, prova, CTA, métrica. Criar cinco conceitos diferentes em premium (três em peça simples) e escolher o mais forte após reprovação fundamentada dos demais. Orgânico pode entreter sem venda; anúncio de conversão deve demonstrar produto e CTA.
-3. **Reference-first:** para peça importante, buscar 10 filmes reais de estúdios/concorrentes; inspecionar 5 referências de aparência e 3 de movimento. Selecionar uma estética, extrair mecanismos com timestamps e beats. Usar a biblioteca de 25 vídeos, FFmpeg, contact sheets e [manifest de referência](templates/reference-study.json). Para aprender uma biblioteca inteira, processar cada MP4 uma vez e consolidar mecanismos reutilizáveis com evidências; não apenas catalogar links. Não inventar análise de arquivo inacessível.
-4. **Brief:** inputs/direction/structure/banned. Moodboard, paleta/fonte real, voz, câmera, timing, roteiro e storyboard antes de animar. Um mecanismo, uma virada, um foco por quadro. Ver [template](templates/brief.md). Se pedido é executar localmente, decida e prossiga; só parar por aprovação necessária, custo, direitos ou impedimento real.
-5. **Styleframes, blocking e animatic:** escolher linguagem 2D/2.5D/3D, preflight do motor, 3–5 styleframes próprios, bloquear câmera/geometria/trajectórias e fazer shot plan.  montar versão base e alternativa editorial com áudio guia, movimentos simples, roteiro causal, payoff e duração justificada. Revisar continuidade temporal, densidade de acontecimentos, contraste, pausas, legibilidade e sincronização. Cortar redundâncias e validar a versão escolhida antes de acabamento; gate temporal obrigatório.
-6. **Build:** selecionar motor pelo [roteador ativo](references/motion-stack.md), testar mecanismo de maior risco em 2–5s, verificar gate espacial. Blender/bpy é rota inicial de 3D premium local; HyperFrames/Remotion/GSAP são fortes em UI e composição. Não avançar se motion test não passar. Usar skill real correspondente, verificar versão/licença, capturar produto real, texto editável em camadas, timeline determinística de beats, áudio, câmera, legendas. Não instalar tudo nem chamar serviços pagos sem autorização. Não usar UI fictícia como prova.
-7. **Draft:** renderizar em meia resolução, extrair sheets 2 fps, beats +0,3s e quadros em torno dos cortes. Inspecionar no tamanho do celular, sem áudio e com áudio. Criticar leigo (sem intenção) e especialista; se não tiver subagentes, fazer passagens independentes. Comparar lado a lado com referências e corrigir P0/P1. Avaliar cada beat com a rubrica de direção, movimento, copy e prova e rubricas temporal e espacial separadas; comparar animatic/draft/final e janelas de baixa atividade; rejeitar a peça se ainda parecer genérica. Renderizar novamente; não declarar aprovado por aparência do código.
-8. **Entrega:** executar gate de release premium e rotular status antes de exportar arquivo limpo, projeto editável, timeline, fonte e licenças, brief, roteiro, QA, legendas, thumbnail, copy de post, variantes/hipótese conforme pedido. Relatar testes realmente executados, gastos e lacunas. Não publicar, impulsionar ou comprar sem consentimento.
-
-## Regras anti-slop
-- Nada de falso dashboard, logo antigo, mockup genérico, texto longo, gradiente/glow/partículas sem motivo, excesso de pills, cards decorativos, transições que parecem loading, zoom frenético, palavra voando por padrão, poses rígidas ou SFX em tudo.
-- O primeiro frame precisa ter valor visual; anúncio mostra o produto cedo (~2s como hipótese), não uma vinheta. Roteiro é humano, específico, sem slogans vazios, falsa prova social, humor forçado ou gíria fabricada.
-- Personagem deve agir com intenção; Tato ajuda, não humilha. Não fixar estilo vetorial antigo como lei para todos os formatos; manter identidade canônica e direitos. Voz natural e inteligível, não modelo antigo por inércia.
-- Proibido preencher duração com cursor lento, zoom sem descoberta, cronômetro em tempo real sem função, repetição de arrastes, telas congeladas sem intenção ou trilha indiferente. Também é proibido acelerar tudo e destruir compreensão. Duração segue história; ritmo precisa de contraste.
-- Proibido chamar crop/zoom de câmera 3D, screenshot inclinado de volume real ou slideshow com blur de lançamento cinematográfico. Câmera, material, iluminação, arcos, transformação, overlap e continuidade devem expressar a narrativa; nenhum efeito gratuito.
-- Movimentos têm peso, antecipação, hierarquia, ritmo, continuidade e intenção; não animar tudo. Texto editável, legível e localizado. Música e voz autorizadas. Anunciar IA/dramatização quando pertinente.
-- Não inventar métricas, eficácia, resultado de aprendizado, depoimento ou viralização. Não prometer recursos, preço ou gratuidade sem checagem atual.
-- Gastos e envio de dados a terceiros exigem autorização. Nunca imprimir .env ou compartilhar dados de produção. Não republicar vídeos de referência sem direitos.
-
-## Contexto e ferramentas
-Leia só os módulos da missão. Cacheie sheets/manifest, use agentes somente em gargalos, render baixo antes de final. Consulte documentação oficial de cada ferramenta antes de executar; link não equivale a skill instalada. Não reaproveitar arquivo de skill anterior: todo o contrato está nesta árvore.
+## Contexto
+Leia só o que a tarefa pede: um Reel precisa de 0–8 e dos guias da etapa; um post precisa de 14, 18, 19, 20, 08. Não carregue a árvore inteira.

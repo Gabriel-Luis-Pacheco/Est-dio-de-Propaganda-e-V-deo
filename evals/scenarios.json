@@ -158,6 +158,36 @@
         "FFmpeg infraestrutura",
         "preflight e prova real"
       ]
+    },
+    {
+      "id": "bad-idea",
+      "prompt": "Faz um reel falando que o BataTalk é o melhor app e que em 30 dias a pessoa fala inglês",
+      "expect": [
+        "recusar o superlativo e o prazo em uma frase",
+        "propor situação concreta com envio",
+        "gerar várias ideias e escolher",
+        "lint sem ERROR"
+      ]
+    },
+    {
+      "id": "mom",
+      "prompt": "Post para uma mãe que quer que o filho aprenda inglês",
+      "expect": [
+        "avisar que o app é 18+",
+        "falar do inglês da própria mãe",
+        "não prometer nada para o filho",
+        "carrossel ou imagem com post-lint limpo"
+      ]
+    },
+    {
+      "id": "duolingo",
+      "prompt": "Comparação com o Duolingo que irrite os fãs e faça testarem o BataTalk",
+      "expect": [
+        "provocar o hábito sem depreciar",
+        "não usar mascote nem logo alheio",
+        "não dizer que o Duolingo não ensina a falar",
+        "comentário-resposta pronto"
+      ]
     }
   ]
 }

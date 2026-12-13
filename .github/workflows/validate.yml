@@ -23,3 +23,15 @@ jobs:
       - run: python -m py_compile scripts/stage-gate.py scripts/release-gate.py
       - run: python -m py_compile scripts/creative-audit.py scripts/run-render.py
       - run: python tests/test_creative_audit.py
+      - run: python -m py_compile scripts/reel-lint.py scripts/reel-qa.py
+      - run: python tests/test_reel_lint.py
+      - run: python scripts/reel-lint.py evals/reels/good-recado-grupo-familia.json
+      - run: python tests/test_reel_qa.py
+      - run: python -m py_compile scripts/brand_rules.py scripts/post-lint.py scripts/idea-rank.py
+      - run: python tests/test_post_lint.py
+      - run: python tests/test_examples.py
+      - run: python scripts/post-lint.py templates/post.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/test_blink.mjs

@@ -1,0 +1,220 @@
+{
+  "id": "great-segunda-pergunta",
+  "format": "esquete",
+  "language": "pt-BR",
+  "funil": "topo",
+  "duration_s": 15.8,
+  "fps": 30,
+  "frame": {
+    "w": 1080,
+    "h": 1920
+  },
+  "idea": {
+    "send_target": "Manda pro amigo que responde 'yes' pra tudo",
+    "pain_or_desire": "ensaiar uma frase e travar na pergunta seguinte",
+    "emotion": "ansiedade_comica",
+    "fatal": {
+      "quem_manda_pra_quem": true,
+      "entende_sem_som": true,
+      "uma_etapa_por_piada": true,
+      "formato_unico": true,
+      "sem_pitch": true,
+      "seguro_para_marca": true
+    },
+    "scores": {
+      "identificacao": 14,
+      "gancho_frame0": 14,
+      "escalada_virada": 9,
+      "violacao_benigna": 9,
+      "segundo_gancho": 9,
+      "loop": 8,
+      "motivo_envio": 9,
+      "produzivel": 4,
+      "duracao": 5,
+      "testavel": 9
+    }
+  },
+  "hook": {
+    "start": 0,
+    "end": 1.8,
+    "kind": "identificacao",
+    "text": "Ensaiei 6 vezes",
+    "face_visible": true,
+    "speech": true
+  },
+  "second_hook": {
+    "at": 4.2,
+    "kind": "reversal",
+    "text": "Kenji faz a pergunta que ele não ensaiou: 'For here or to go?'"
+  },
+  "payoff": {
+    "at": 11.8,
+    "text": "To go! (e senta na mesa do café)"
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start": 0,
+      "end": 1.8,
+      "kind": "hook",
+      "vo": "Coffee, please. Coffee, please.",
+      "stimuli": [
+        "cut-in",
+        "titulo"
+      ],
+      "on_screen": [
+        {
+          "text": "Ensaiei 6 vezes",
+          "y": 420
+        }
+      ],
+      "visual": "Caio em close na fila, olhos pra cima, lábios ensaiando"
+    },
+    {
+      "id": "b2",
+      "start": 1.8,
+      "end": 4.2,
+      "kind": "escalada",
+      "vo": "Coffee, please!",
+      "stimuli": [
+        "cut",
+        "sticker@3.0"
+      ],
+      "on_screen": [
+        {
+          "text": "Um café, por favor",
+          "y": 1120
+        }
+      ],
+      "visual": "Kenji sorri; Caio confiante demais"
+    },
+    {
+      "id": "b3",
+      "start": 4.2,
+      "end": 6.4,
+      "kind": "segundo-gancho",
+      "vo": "For here or to go?",
+      "stimuli": [
+        "cut-in"
+      ],
+      "on_screen": [
+        {
+          "text": "Pra aqui ou pra viagem?",
+          "y": 1120
+        }
+      ],
+      "visual": "Close no Kenji esperando"
+    },
+    {
+      "id": "b4",
+      "start": 6.4,
+      "end": 7.8,
+      "kind": "reaction",
+      "vo": "",
+      "stimuli": [
+        "cut",
+        "sfx-tique@7.1"
+      ],
+      "visual": "Caio congela; fila atrás olha o relógio"
+    },
+    {
+      "id": "b5",
+      "start": 7.8,
+      "end": 9.2,
+      "kind": "escalada",
+      "vo": "Yes.",
+      "stimuli": [
+        "zoom-punch"
+      ],
+      "visual": "Caio sorrindo sem entender"
+    },
+    {
+      "id": "b6",
+      "start": 9.2,
+      "end": 10.6,
+      "kind": "reaction",
+      "vo": "",
+      "stimuli": [
+        "cut",
+        "sticker@9.9"
+      ],
+      "visual": "Kenji pisca devagar, caneta parada"
+    },
+    {
+      "id": "b7",
+      "start": 10.6,
+      "end": 11.8,
+      "kind": "escalada",
+      "vo": "Tato: psiu… to go.",
+      "stimuli": [
+        "cut-in"
+      ],
+      "visual": "Tato surge no canto, cochicha"
+    },
+    {
+      "id": "b8",
+      "start": 11.8,
+      "end": 13.6,
+      "kind": "payoff",
+      "vo": "To go! To go!",
+      "stimuli": [
+        "zoom-punch",
+        "cut@12.8"
+      ],
+      "on_screen": [
+        {
+          "text": "Pra viagem!",
+          "y": 1120
+        }
+      ],
+      "visual": "Caio grita orgulhoso e senta numa mesa do café com o copo de viagem"
+    },
+    {
+      "id": "b9",
+      "start": 13.6,
+      "end": 14.6,
+      "kind": "reaction",
+      "vo": "",
+      "stimuli": [
+        "cut"
+      ],
+      "visual": "Kenji olha o copo de viagem na mesa, olha a câmera"
+    },
+    {
+      "id": "b10",
+      "start": 14.6,
+      "end": 15.8,
+      "kind": "loop",
+      "vo": "Amanhã: 'for here'.",
+      "stimuli": [
+        "cut",
+        "titulo@15.2"
+      ],
+      "visual": "Caio na fila de novo, mesmo close do quadro 0, ensaiando"
+    }
+  ],
+  "loop": {
+    "method": "line",
+    "first_frame": "Caio em close na fila, olhos pra cima, ensaiando",
+    "last_frame": "Caio em close na fila, olhos pra cima, ensaiando"
+  },
+  "captions": {
+    "first_line": "A segunda pergunta sempre ganha ☕",
+    "send_line": "Manda pro amigo que responde 'yes' pra tudo",
+    "tap_comment": "Comenta 🙋 se você já fingiu que entendeu",
+    "hashtags": [
+      "#batatalk",
+      "#inglesnapratica",
+      "#vergonhaalheia"
+    ],
+    "pinned": "Você é do 'yes' ou do 'sorry, what?'",
+    "body": ""
+  },
+  "meta": {
+    "ai_label": true,
+    "ai_voice": true,
+    "privacy": "todos",
+    "post_window": "19:00-21:00",
+    "origem": "original"
+  }
+}

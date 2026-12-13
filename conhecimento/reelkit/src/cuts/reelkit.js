@@ -4,6 +4,7 @@
 // do dia (entra grande no centro e sobe), título do gancho e a pergunta final. Funções puras do tempo.
 import { E, clamp, lerp, inv, el, css, fade, AudioList } from './kit.js';
 import { residentMouth } from '../core/visemes.js';
+import { blinkTimes, isBlinking } from '../core/time.js';
 import { renderCharacter, EXPRESSIONS, mergeDesign } from '/character-rig.js';
 import { align, segVoice } from './creator.js';
 
@@ -259,7 +260,8 @@ export async function reel(ctx, spec) {
     }
     for (const m of K.M) if (m.type === 'slide' && t > m.t1) { a.x += m.x1 ?? 0; a.y += m.y1 ?? 0; }
   }
-  const BLINK = (k) => Array.from({ length: 16 }, (_, i) => 1.3 + i * 2.9 + k);
+  const BLINKS = {};
+  const blinksOf = (id) => (BLINKS[id] ??= blinkTimes(id, duration));
   function draw(I, t) {
     const K = TR[I.id];
     if (!K) return;
@@ -287,7 +289,7 @@ export async function reel(ctx, spec) {
     const rnd = (x) => +x.toFixed(2);
     const pose = { armL: clean(g(L1)), armR: clean(g(R1)), body: { dx: rnd(a.body.dx), dy: rnd(a.body.dy), rot: rnd(a.body.rot) }, head: { rot: rnd(a.head.rot), nod: rnd(a.head.nod + nod), turn: rnd(a.head.turn) }, legL: { lift: rnd(a.legL.lift || 0) }, legR: { lift: rnd(a.legR.lift || 0) }, headOver: a.headOver };
     const asleep = I.p.asleep && I.p.asleep(t);
-    const o = { pose, expr: exprBase, overlay: ov, blink: !asleep && BLINK((I.id.length * 0.7) % 1.7).some((b) => t >= b && t < b + 0.12), view: 'front', headExtra: 0 };
+    const o = { pose, expr: exprBase, overlay: ov, blink: !asleep && isBlinking(blinksOf(I.id), t), view: 'front', headExtra: 0 };
     I.n.innerHTML = renderCharacter(I.p.D, o).replace('<svg ', '<svg width="100%" height="100%" style="display:block;overflow:visible" ');
     I.n.style.transform = `translate(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px) rotate(${a.rot.toFixed(2)}deg) scale(${a.sx.toFixed(4)}, ${a.sy.toFixed(4)})`;
   }

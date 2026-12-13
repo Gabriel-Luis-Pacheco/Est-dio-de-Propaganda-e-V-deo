@@ -1,0 +1,24 @@
+{
+  "type": "carrossel",
+  "funil": "meio",
+  "acao": "salvar",
+  "canvas": {"w": 1080, "h": 1350},
+  "idea": {"send_target": "Manda pra quem tá indo viajar", "pain_or_desire": "branco na segunda pergunta da imigração"},
+  "slides": [
+    {"visual": "Priscila no balcão do Bata Airport, sobrancelha levantada",
+     "texts": [{"text": "A segunda pergunta da imigração", "size_px": 96, "color": "#14241C", "bg": "#FFFDF7", "x": 80, "y": 110, "w": 920, "h": 240}]},
+    {"visual": "Balão da Priscila",
+     "texts": [{"text": "Where are you staying?", "size_px": 80, "color": "#14241C", "bg": "#FFFDF7", "x": 80, "y": 140, "w": 920, "h": 200},
+               {"text": "Onde você vai ficar?", "size_px": 48, "color": "#14241C", "bg": "#FFFDF7", "x": 80, "y": 380, "w": 920, "h": 80}]},
+    {"visual": "Caio respondendo, aliviado, Tato ao lado",
+     "texts": [{"text": "At a hotel downtown.", "size_px": 80, "color": "#FFFDF7", "bg": "#14241C", "x": 80, "y": 140, "w": 920, "h": 200},
+               {"text": "Salva antes da viagem.", "size_px": 48, "color": "#FFFDF7", "bg": "#14241C", "x": 80, "y": 1140, "w": 920, "h": 80}]}
+  ],
+  "captions": {
+    "first_line": "A primeira você decorou. E a segunda?",
+    "body": "Salva antes da viagem e responde em voz alta uma vez.",
+    "pinned": "Qual te trava mais: a imigração ou o check-in do hotel?"
+  },
+  "alt_text": "Carrossel em três telas com uma pergunta de imigração em inglês, a tradução e uma resposta curta",
+  "meta": {"ai_image": false, "ai_label": false, "origem": "original"}
+}

@@ -1,0 +1,85 @@
+{
+  "id": "bad-pitch-generico",
+  "format": "esquete",
+  "language": "pt-BR",
+  "duration_s": 15,
+  "fps": 30,
+  "idea": {
+    "send_target": "",
+    "fatal": {
+      "quem_manda_pra_quem": false,
+      "entende_sem_som": false,
+      "uma_etapa_por_piada": true,
+      "formato_unico": true,
+      "sem_pitch": false,
+      "seguro_para_marca": false
+    },
+    "scores": {
+      "identificacao": 3,
+      "gancho_frame0": 2,
+      "escalada_virada": 1,
+      "violacao_benigna": 0,
+      "segundo_gancho": 0,
+      "loop": 0,
+      "motivo_envio": 0,
+      "produzivel": 5,
+      "duracao": 3,
+      "testavel": 2
+    }
+  },
+  "hook": {
+    "start": 0,
+    "end": 4,
+    "kind": "pergunta",
+    "text": "Você quer que seu filho aprenda inglês de verdade?"
+  },
+  "payoff": {
+    "at": 11,
+    "text": "Conheça o BataTalk"
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start": 0,
+      "end": 4,
+      "kind": "hook",
+      "vo": "Descubra o segredo para transformar a jornada do seu filho.",
+      "visual": "logo do BataTalk girando"
+    },
+    {
+      "id": "b2",
+      "start": 4,
+      "end": 9,
+      "kind": "escalada",
+      "vo": "Muito melhor que o Duolingo, que é perda de tempo.",
+      "visual": "coruja verde chorando"
+    },
+    {
+      "id": "b3",
+      "start": 9,
+      "end": 15,
+      "kind": "payoff",
+      "vo": "Seu filho vai aprender inglês em 30 dias, grátis. Baixe o app!",
+      "visual": "tela falsa com estrelas"
+    }
+  ],
+  "captions": {
+    "first_line": "Seu filho vai aprender inglês em 30 dias!",
+    "send_line": "Compartilhe!",
+    "tap_comment": "Comenta sim se você concorda",
+    "hashtags": [
+      "#ingles",
+      "#viral",
+      "#fyp",
+      "#love",
+      "#app",
+      "#kids"
+    ],
+    "pinned": "O que acharam?",
+    "body": "Teste grátis em www.batatalk.com.br"
+  },
+  "meta": {
+    "ai_voice": true,
+    "ai_label": false
+  }
+}

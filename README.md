@@ -9,6 +9,11 @@ Se já instalou via clone, faça git pull; se houver mudanças locais, faça bac
 
 ## Estrutura
 - **conhecimento/** — tudo o que aprendemos com ~40 Reels/TikToks (out–dez/2026): 15 regras, guias 01–09 (formatos, dados, roteiro, ritmo, vozes, personagens, legendas, reelkit, feedback do fundador) + material bruto (memórias, pesquisas, legendas, roteiros, código).
+- references/reels/ — 21 guias de Reels e posts (psicologia do consumidor, venda, públicos, funil, lei e comparação, design, avaliação ruim/boa/ótima). Rota: marca, ideias pontuadas, teardown, psicologia do humor, gancho/segundo gancho/loop, roteiro e timing, motores de produção (reelkit, HyperFrames, Remotion), ferramentas e skills por etapa ([12](references/reels/12-ferramentas-e-skills.md)), anti-slop e originalidade ([13](references/reels/13-anti-slop-e-originalidade.md)), animação sem erros, legenda, medição e fontes.
+- scripts/reel-lint.py, post-lint.py, idea-rank.py, brand_rules.py — lint de beat sheet e de post (timing, ganchos, loop, legenda, leitura no celular, contraste, claims, 18+, concorrente, texto de IA) e ranking de ideias.
+- scripts/reel-qa.py — QA do MP4 com ffmpeg (formato, áudio, quadro preto/congelado, silêncio, cortes, pop e tremida de quadro, emenda do loop).
+- evals/reels/ — exemplos ruim (reprova), bom e ótimo.
+- tools/ — toolchain completo do Reel: ffmpeg/ffprobe (cópia local, sem download), HyperFrames 0.8.91, GSAP 3.15.1, Remotion 4.0.549 e `check_tools.py`. Guia: [tools/README.md](tools/README.md). Uso comercial do Remotion depende de confirmar até 3 pessoas.
 - references/reference-lab.md — 25 MP4 estudados por amostragem visual, mecanismos e recomendações.
 - references/upstream-audit.md — regras concretas de 15 SKILL.md oficiais consultados.
 - docs/validation-2026-11-25.md — testes reais, limites e reprovação criativa da prova técnica.

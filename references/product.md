@@ -1,19 +1,35 @@
 # Produto vivo e evidência
-Baseline pública consultada em 25/11/2026: https://batatalk.com.br/ e https://batatalk.com.br/escolas.
-A home anuncia inglês, espanhol, francês, italiano e alemão, conversação por voz com personagens, ajuda em português do Tato, escolha de cenas, objetivos, resposta por voz ou texto e resumo. Anuncia 58 cenas em 14 cidades e início no navegador antes da conta. Isso descreve a comunicação pública, não um teste autenticado de cada feature. A página de escolas é específica para turmas adultas de inglês, oferece piloto e informa que ainda não tem painel de gestão da turma. Não inventar um painel. Não generalizar B2B para todos os idiomas.
- 
+
+Última conferência: **13/12/2026** em https://batatalk.com.br/conheca e https://batatalk.com.br/termos-de-uso (versão 2026-12-07.1). Reconferir antes de qualquer peça que cite preço, idioma, contagem ou recurso.
+
+## Fatos conferidos
+- Conversação **por voz** com personagens de IA em cenas: inglês (americano), espanhol (Espanha), francês (França), italiano (padrão), alemão (Alemanha). Interface e explicações em português do Brasil.
+- 58 cenas em 14 cidades; 12 moradores + Tato. Todos são IA e o produto diz isso.
+- Responde falando ou **escrevendo**; uma palavra já vale; o personagem responde e o Tato mostra um jeito mais natural.
+- Travou: botão de ajuda em degraus (palavras → começo → completar → exemplo), em português.
+- **Não existe nota de sotaque.** Há exercícios de pronúncia que indicam sons, sem certificação.
+- **18 anos ou mais** (termos, §4). Não é destinado a crianças ou adolescentes.
+- **Pago, sem plano grátis.** Demonstração curta sem cadastro (primeira lição).
+- Essencial R$ 34,90 e Intensivo R$ 59,90 por 30 dias: Pix, cartão, Apple Pay ou Google Pay (avulso não renova) ou assinatura mensal. Arrependimento com devolução integral em 7 dias.
+- Essencial: 150 min de voz por período; Intensivo: 300 min.
+
+## Inconsistência observada (avisar o dono, não repetir em peça)
+O §2 dos termos ainda diz "prática de inglês falado"; a home e os planos anunciam cinco idiomas.
+
+## Escolas (B2B)
+Página /escolas é separada (turmas adultas, inglês). Não misturar com peça de consumidor nem inventar painel; reconferir antes de qualquer peça B2B.
+
 ## Antes de cada campanha
-Abra a landing e página de destino, valide jornada com conta de teste e dados fictícios, confirme catálogo, nomes, logo, assets, condições e checkout. No repositório local, localizar study-languages.js, plans.js, character-cast.js, catálogo, flags e tokens; não ler segredos. Implementação em branch não significa release. Nunca exportar fontes privadas para este repositório público.
- 
-Claim ledger: frase exata | URL/captura e data | locale de interface/apoio/estudo | restrições | estado TESTADO / ANUNCIADO / PREVIEW / HIPÓTESE | decisão.
-- TESTADO: pode demonstrar ação realmente observada.
-- ANUNCIADO: descrever o que página comunica; não fabricar tela ou funcionalidade.
-- PREVIEW: só comunicar explicitamente como teste, com autorização.
-- HIPÓTESE: não vira promessa.
- 
-Preços, descontos, limites, cidades, modelos de voz, nomes, idiomas, app stores e elegibilidade não são invariantes. Não alegar japonês, mandarim, fluência garantida, resultados, melhor plataforma, feedback de professor humano, recursos de pronúncia ou tradução universal sem prova. Se preço anual, dizer total e renovação; gratuidade sem custos ocultos, escassez apenas real. Testemunhos exigem autorização e fonte; personagem não é cliente. Não prometer painel B2B, eficácia ou economia medida sem evidência.
- 
+Abrir a página de destino e o checkout, testar a jornada com dados fictícios, confirmar preço, idiomas, nomes, logo e personagens. No repositório, localizar study-languages.js, plans.js, character-cast.js; não ler segredos. Implementação em branch não é release.
+
+Claim ledger: frase exata | URL e data | idioma de estudo/apoio | restrições | TESTADO / ANUNCIADO / PREVIEW / HIPÓTESE | decisão.
+- TESTADO: pode demonstrar a ação observada.
+- ANUNCIADO: descrever o que a página comunica; não fabricar tela.
+- PREVIEW: só como teste, com autorização. HIPÓTESE: nunca vira promessa.
+
+Nunca alegar: fluência, prazo, "como nativo", nota de sotaque, professor humano, resultado medido, "melhor", depoimento ou número de usuários sem fonte, japonês/mandarim ou idioma fora da lista. Preço só com data conferida; escassez só real.
+
 ## Marca e língua
-Use Tato e personagens reais, nome visual atual, logo, fontes, paleta e rig reais. Nunca redesenhe mascote por conveniência. A direção pode variar entre motion 2D, 3D, captura, footage e UGC preservando identidade. Diferencie idioma da audiência, interface, ajuda, diálogo e legenda. A home brasileira comunica ajuda em português; valide outros idiomas de apoio antes de afirmar. Adapte humor, formalidade, sotaque, tipografia, CTA e texto ao mercado; não traduzir literalmente. Revisar fala com contexto e pronúncia. Não usar bandeira como única identificação de idioma.
- 
-Registre direitos de uso de áudio, fonte, imagem e footage. Sinalize IA e dramatizações conforme formato e plataforma. Proteja menores e dados pessoais; não imitar pessoa real sem consentimento. Sem envio a terceiros ou gasto sem aprovação.
+Tato e personagens reais, nome visual, logo, fontes, paleta e rig atuais. Não redesenhar mascote. Diferenciar idioma da audiência, da interface, da ajuda, do diálogo e da legenda. Humor e fala adaptados ao mercado, não traduzidos ao pé da letra. Bandeira não é a única identificação de idioma.
+
+Direitos de áudio, fonte, imagem e footage registrados. IA e dramatização sinalizadas. Sem dados pessoais de usuário; não imitar pessoa real sem consentimento. Sem envio a terceiros nem gasto sem aprovação.

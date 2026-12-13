@@ -1,0 +1,19 @@
+{
+  "ideias": [
+    {
+      "titulo": "A segunda pergunta",
+      "lente": "identificacao",
+      "publico": "entende-nao-fala",
+      "gatilho": "pedir café fora",
+      "emocao": "ansiedade_comica",
+      "pain_or_desire": "ensaiar uma frase e travar na pergunta seguinte",
+      "send_target": "Manda pro amigo que responde 'yes' pra tudo",
+      "fatal": {"quem_manda_pra_quem": true, "entende_sem_som": true, "uma_etapa_por_piada": true, "formato_unico": true, "sem_pitch": true, "seguro_para_marca": true},
+      "jurados": [
+        {"nome": "estranho-no-feed", "scores": {"identificacao": 0, "gancho_frame0": 0, "escalada_virada": 0, "violacao_benigna": 0, "segundo_gancho": 0, "loop": 0, "motivo_envio": 0, "produzivel": 0, "duracao": 0, "testavel": 0}},
+        {"nome": "publico-alvo", "scores": {"identificacao": 0, "gancho_frame0": 0, "escalada_virada": 0, "violacao_benigna": 0, "segundo_gancho": 0, "loop": 0, "motivo_envio": 0, "produzivel": 0, "duracao": 0, "testavel": 0}},
+        {"nome": "editor-carrasco", "scores": {"identificacao": 0, "gancho_frame0": 0, "escalada_virada": 0, "violacao_benigna": 0, "segundo_gancho": 0, "loop": 0, "motivo_envio": 0, "produzivel": 0, "duracao": 0, "testavel": 0}}
+      ]
+    }
+  ]
+}

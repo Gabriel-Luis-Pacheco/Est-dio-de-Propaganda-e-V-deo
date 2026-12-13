@@ -1,0 +1,161 @@
+{
+  "id": "recado-grupo-trabalho-v1",
+  "format": "recado",
+  "language": "pt-BR",
+  "duration_s": 11.2,
+  "fps": 30,
+  "frame": {
+    "w": 1080,
+    "h": 1920
+  },
+  "idea": {
+    "send_target": "Manda pro grupo do trabalho, de quem já foi pedido para falar inglês na reunião",
+    "fatal": {
+      "quem_manda_pra_quem": true,
+      "entende_sem_som": true,
+      "uma_etapa_por_piada": true,
+      "formato_unico": true,
+      "sem_pitch": true,
+      "seguro_para_marca": true
+    },
+    "scores": {
+      "identificacao": 14,
+      "gancho_frame0": 13,
+      "escalada_virada": 7,
+      "violacao_benigna": 7,
+      "segundo_gancho": 8,
+      "loop": 7,
+      "motivo_envio": 9,
+      "produzivel": 4,
+      "duracao": 5,
+      "testavel": 9
+    }
+  },
+  "hook": {
+    "start": 0.0,
+    "end": 1.8,
+    "kind": "identificacao",
+    "text": "Manda no grupo do trabalho",
+    "face_visible": true,
+    "speech": true
+  },
+  "second_hook": {
+    "at": 4.9,
+    "kind": "reversal",
+    "text": "…paga o café."
+  },
+  "payoff": {
+    "at": 7.2,
+    "text": "Ouviu, chefe Marcos?"
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start": 0.0,
+      "end": 1.8,
+      "kind": "hook",
+      "vo": "Atenção, grupo do trabalho.",
+      "stimuli": [
+        "cut-in",
+        "titulo"
+      ],
+      "on_screen": [
+        {
+          "text": "Manda no grupo do trabalho",
+          "y": 400
+        }
+      ],
+      "visual": "Caio em close, celular na mão, olha pra câmera"
+    },
+    {
+      "id": "b2",
+      "start": 1.8,
+      "end": 4.9,
+      "kind": "escalada",
+      "vo": "Quem me pedir pra falar um negocinho em inglês na reunião…",
+      "stimuli": [
+        "zoom-punch",
+        "corte-mesa@3.6"
+      ],
+      "visual": "Caio em punch-in, aponta pro celular; mesa de ceia ao fundo"
+    },
+    {
+      "id": "b3",
+      "start": 4.9,
+      "end": 5.9,
+      "kind": "segundo-gancho",
+      "vo": "…paga o café.",
+      "stimuli": [
+        "cut-tia"
+      ],
+      "visual": "Corte para a chefe Marcos na mesa, garfo na mão"
+    },
+    {
+      "id": "b4",
+      "start": 5.9,
+      "end": 7.2,
+      "kind": "reaction",
+      "vo": "",
+      "stimuli": [
+        "sfx-tique"
+      ],
+      "visual": "Caio olha de lado, sobrancelha levantada"
+    },
+    {
+      "id": "b5",
+      "start": 7.2,
+      "end": 8.6,
+      "kind": "payoff",
+      "vo": "Ouviu, chefe Marcos?",
+      "stimuli": [
+        "zoom-punch"
+      ],
+      "visual": "Tia Cida olha pro Caio"
+    },
+    {
+      "id": "b6",
+      "start": 8.6,
+      "end": 10.0,
+      "kind": "reaction",
+      "vo": "",
+      "stimuli": [
+        "cut"
+      ],
+      "visual": "Close na chefe Marcos, pausa"
+    },
+    {
+      "id": "b7",
+      "start": 10.0,
+      "end": 11.2,
+      "kind": "loop",
+      "vo": "Manda pro seu grupo.",
+      "stimuli": [
+        "cut"
+      ],
+      "visual": "Volta para o Caio em close, mesmo sorriso de canto do quadro 0"
+    }
+  ],
+  "loop": {
+    "method": "line",
+    "first_frame": "Caio em close, sorriso de canto, celular na mão",
+    "last_frame": "Caio em close, sorriso de canto, celular na mão"
+  },
+  "captions": {
+    "first_line": "Quem não tem um colega assim no grupo? 👀",
+    "send_line": "Manda pro grupo da sua trabalho sem explicar nada",
+    "tap_comment": "Comenta 🎄 se você já foi pego nessa na reunião",
+    "hashtags": [
+      "#batatalk",
+      "#ingles",
+      "#trabalho"
+    ],
+    "pinned": "Qual pergunta é pior na reunião: \"quando casa?\" ou \"e o inglês, como vai?\" 😂",
+    "body": ""
+  },
+  "meta": {
+    "ai_label": true,
+    "privacy": "todos",
+    "post_window": "19:00-21:00",
+    "origem": "original"
+  }
+}
