@@ -46,6 +46,15 @@ Só ideia, roteiro ou legenda? Entregue isso, sem renderizar. Ainda assim: brief
 - **Teste do logo**: sem o nome, ainda é BataTalk.
 - **Ruim/boa/ótima** com exemplo em [21 §6](references/reels/21-avaliacao-de-qualidade.md). Nota <70 ou qualquer "Amador" na animação = refazer, não polir.
 
+## Carrosséis (conhecimento completo)
+Quando o pedido for carrossel, post com várias telas, ou história em passos:
+1. [22-carrosseis](references/reels/22-carrosseis.md): estrutura (frameworks A–E e spine), texto no slide, design, referências de escolas de idiomas e checagem.
+2. [conhecimento/carrosseis/skills-externas-carrossel.md](conhecimento/carrosseis/skills-externas-carrossel.md): o que aproveitar e o que descartar das skills externas de carrossel, design e marca.
+3. [conhecimento/carrosseis/design-canon-para-carrossel.md](conhecimento/carrosseis/design-canon-para-carrossel.md): os 14 guias do Design OS que servem ao carrossel, com o passo a passo de aplicação.
+4. Pesquisa com fontes: [conhecimento/pesquisas/2026-12-14-carrosseis-escolas-idiomas.md](conhecimento/pesquisas/2026-12-14-carrosseis-escolas-idiomas.md).
+
+Regras que não mudam no carrossel: sem gerador de imagem pago, sem claim não verificado, personagens canônicos em vetor, um CTA só no fechamento.
+
 ## Comandos
 ```bash
 python tools/check_tools.py                               # toolchain
