@@ -12,7 +12,7 @@ O fluxo de 10 etapas está no [SKILL.md](../../SKILL.md). Guias desta pasta:
 | Entender marca, público e momento | [01](01-marca-e-proposta.md), [14](14-psicologia-do-consumidor.md), [16](16-publico-dores-e-angulos.md), [17](17-funil-e-distribuicao.md) |
 | Ideia e julgamento | [02](02-ideias-e-pontuacao.md), [03](03-copia-de-referencias.md), [21](21-avaliacao-de-qualidade.md) |
 | Roteiro | [04](04-psicologia-humor.md), [05](05-gancho-segundo-gancho-loop.md), [06](06-roteiro-e-timing.md), [15](15-venda-e-copy.md) |
-| Produção | [11](11-motores-de-producao.md), [07](07-animacao-sem-erros.md), [20](20-design-e-tipografia.md), [18](18-posts-carrosseis-stories.md) |
+| Produção | [11](11-motores-de-producao.md), [07](07-animacao-sem-erros.md), [20](20-design-e-tipografia.md), [18](18-posts-carrosseis-stories.md), [22 carrosséis](22-carrosseis.md) |
 | Publicação e aprendizado | [08](08-legenda-e-postagem.md), [09](09-medicao-e-aprendizado.md) |
 | Limites | [13](13-anti-slop-e-originalidade.md), [19](19-marca-comparacao-e-lei.md) |
 | Fontes e ferramentas | [10](10-fontes-2026-12-13.md), [12](12-ferramentas-e-skills.md) |

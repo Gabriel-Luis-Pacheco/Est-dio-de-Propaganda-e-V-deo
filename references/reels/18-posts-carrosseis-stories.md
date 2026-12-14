@@ -1,5 +1,7 @@
 # 18 — Posts, carrosséis e stories
 
+> Para carrossel completo (estruturas A–E, design, referências de escolas de idiomas e checagem), ver [22-carrosseis](22-carrosseis.md).
+
 Mesma regra dos Reels: **uma ideia, um público, uma emoção, uma ação** (`enviar`, `salvar`, `comentar` ou `clicar`).
 
 ## 1. Qual formato
