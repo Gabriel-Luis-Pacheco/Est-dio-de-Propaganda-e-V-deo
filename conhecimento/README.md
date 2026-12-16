@@ -10,6 +10,7 @@ Tudo que aprendemos fazendo Reels/TikToks/filmes do BataTalk (out–dez 2026). C
 4. **Um estímulo novo a cada 2–4 s** (corte, zoom, sticker, SFX), zero silêncio morto > 0,5 s — mas deixe a reação respirar.
 5. **Final em loop**: a última imagem/fala prepara a primeira. Último quadro = primeiro (mesmo plano, mesma expressão).
 6. **Roteiro com lógica de uma etapa por piada.** O erro é de quem conta. Cada fala precisa fazer sentido sozinha (ver [09-feedback-do-fundador](09-feedback-do-fundador.md): croissant como dinheiro foi rejeitado).
+| [10-sessao-2026-12-entrega-5-reels.md](10-sessao-2026-12-entrega-5-reels.md) | Sessão 10–13/12: copiar formatos de referência, som real de aprovação, 12 vídeos entregues, legendas, QC e pendências |
 7. **Aula não viraliza.** Comédia de identificação e curiosidade viralizam. Produto aparece como prova dentro da história, nunca como pitch.
 8. **Formatos não se misturam**: "E se você… dia 1/10/100/1000" ≠ "Nessa cidade…" ≠ "Tipos de brasileiro" ≠ vídeo-recado. Ver [01-formatos](01-formatos.md).
 9. **Vozes nativas BR realistas** (ElevenLabs eleven_v3) e **gênero/altura conferidos por medição** (homem ~100–180 Hz). Grito = take com tag [SCREAMING] + saturação, nunca TTS calmo. Risada = gravação real só depois da punchline.
